@@ -47,7 +47,7 @@ export function FilmChapter() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: q('[data-film-pin]')[0], start: 'top top', end: 'bottom bottom', scrub: 0.6 },
       });
-      tl.fromTo(q('[data-film-frame]'), { clipPath: 'inset(22% 24% 22% 24%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut' }, 0)
+      tl.fromTo(q('[data-film-frame]'), { clipPath: 'inset(22% 24% 22% 24% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.6, ease: 'power2.inOut' }, 0)
         .fromTo(q('[data-film-media]'), { scale: 1.3 }, { scale: 1, duration: 0.6 }, 0)
         .to(q('[data-film-left]'), { xPercent: -60, autoAlpha: 0, duration: 0.45 }, 0.05)
         .to(q('[data-film-right]'), { xPercent: 60, autoAlpha: 0, duration: 0.45 }, 0.05)
@@ -62,7 +62,7 @@ export function FilmChapter() {
     <section ref={root} id="production" data-section="04" data-label="Production" className="relative" aria-labelledby="film-title">
       <div data-film-pin="" className="relative h-[240vh] motion-reduce:h-auto">
       <div className="sticky top-0 h-svh overflow-hidden motion-reduce:relative">
-        <div data-film-frame="" className="absolute inset-0 overflow-hidden" style={{ clipPath: 'inset(22% 24% 22% 24%)' }}>
+        <div data-film-frame="" className="absolute inset-0 overflow-hidden" style={{ clipPath: 'inset(22% 24% 22% 24% round 24px)' }}>
           <div data-film-media="" className="absolute inset-0">
             <video
               className="size-full object-cover"
@@ -79,7 +79,7 @@ export function FilmChapter() {
         </div>
 
         <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-page">
-          <h2 id="film-title" className="display flex w-full justify-between text-[clamp(2rem,5.6vw,6.25rem)] leading-[0.88]">
+          <h2 id="film-title" className="display flex w-full justify-between text-[clamp(1.75rem,3.4vw,3.75rem)] leading-[1.02]">
             <span data-film-left="" className="block">
               Films
               <br />
@@ -130,7 +130,7 @@ export function FilmChapter() {
       <div className="border-y border-line bg-ink py-5">
         <Marquee duration={36}>
           {FORMATS.map((f) => (
-            <span key={f} className="flex items-center gap-8 pr-8 font-display text-2xl font-bold uppercase stretch-wide md:text-4xl">
+            <span key={f} className="flex items-center gap-8 pr-8 font-display text-xl font-light md:text-2xl">
               {f}
               <TickGlyph className="h-4 text-red md:h-5" />
             </span>

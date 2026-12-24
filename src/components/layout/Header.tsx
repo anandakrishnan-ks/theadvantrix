@@ -39,6 +39,33 @@ export function Header() {
     { scope: ref },
   );
 
+  // Dark-on-light while the header sits over an off-white panel (re-scanned per page).
+  useGSAP(
+    () => {
+      const header = ref.current!;
+      let triggers: ScrollTrigger[] = [];
+      const id = requestAnimationFrame(() => {
+        const panels = Array.from(document.querySelectorAll<HTMLElement>('#main .theme-light'));
+        const update = () => {
+          const y = 40;
+          header.dataset.tone = panels.some((p) => {
+            const r = p.getBoundingClientRect();
+            return r.top <= y && r.bottom >= y;
+          })
+            ? 'light'
+            : 'dark';
+        };
+        triggers = panels.map((p) => ScrollTrigger.create({ trigger: p, start: 'top 40px', end: 'bottom 40px', onToggle: update, onRefresh: update }));
+        update();
+      });
+      return () => {
+        cancelAnimationFrame(id);
+        triggers.forEach((t) => t.kill());
+      };
+    },
+    { dependencies: [pathname] },
+  );
+
   // Entrance after the preloader.
   useGSAP(
     () => {
@@ -61,11 +88,13 @@ export function Header() {
     <header
       ref={ref}
       data-scrolled="false"
-      className="group/header fixed inset-x-0 top-0 z-[110] px-page transition-[background-color,backdrop-filter] duration-500"
+      data-tone="dark"
+      data-menu={menuOpen ? 'open' : 'closed'}
+      className="site-header group/header fixed inset-x-0 top-0 z-[110] px-page text-bone transition-[background-color,backdrop-filter,color] duration-500"
     >
       <div
         className={cn(
-          'pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 to-transparent opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/header:opacity-100',
+          'pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[color-mix(in_srgb,var(--color-ink)_80%,transparent)] to-transparent opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/header:opacity-100',
           menuOpen && 'opacity-0!',
         )}
       />

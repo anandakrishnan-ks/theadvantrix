@@ -55,14 +55,20 @@ export default function Home() {
     <div ref={root}>
       <Seo title={site.name} path="/" jsonLd={jsonLd} />
       <Hero />
-      <Manifesto />
-      <ServicesList />
+      <div className="theme-light panel">
+        <Manifesto />
+        <ServicesList />
+      </div>
       <WorkGallery />
       <FilmChapter />
-      <Process />
+      <div className="theme-light panel">
+        <Process />
+      </div>
       <WhyAdvantrix />
-      <Impact />
-      <Testimonials />
+      <div className="theme-light panel">
+        <Impact />
+        <Testimonials />
+      </div>
       <FinalCta />
     </div>
   );

@@ -95,7 +95,7 @@ export function Testimonials() {
               <SectionLabel index="08">Client words</SectionLabel>
               {t.sample && SHOW_SAMPLE_BADGES && <SampleBadge />}
             </div>
-            <h2 id="clients-title" className="display text-[clamp(2rem,3.6vw,3.5rem)] leading-[0.95]">
+            <h2 id="clients-title" className="display text-h2 leading-[1.02]">
               In their <span className="text-red">words.</span>
             </h2>
           </div>
@@ -119,14 +119,14 @@ export function Testimonials() {
 
         <div data-stage="" className="col-span-12 flex touch-pan-y flex-col justify-between gap-12 lg:col-span-7 lg:col-start-6" aria-live={paused ? 'polite' : 'off'}>
           <figure>
-            <span className="mb-6 block font-display text-7xl leading-none font-black text-red" aria-hidden>
+            <span className="mb-4 block font-display text-5xl leading-none font-light text-red" aria-hidden>
               “
             </span>
-            <blockquote key={index} data-quote="" className="font-display text-[clamp(1.6rem,3vw,3rem)] leading-[1.12] font-medium tracking-[-0.02em] text-bone stretch-semi">
+            <blockquote key={index} data-quote="" className="font-display text-[clamp(1.2rem,1.9vw,1.9rem)] leading-[1.12] font-light tracking-[-0.02em] text-bone">
               {t.quote}
             </blockquote>
             <figcaption data-author="" className="mt-10 flex items-center gap-4">
-              <span className="flex size-12 items-center justify-center rounded-full bg-graphite font-display text-sm font-bold">{t.name.slice(0, 1)}</span>
+              <span className="flex size-12 items-center justify-center rounded-full bg-graphite font-display text-sm font-light">{t.name.slice(0, 1)}</span>
               <span>
                 <span className="block font-medium text-bone">{t.name}</span>
                 <span className="block text-sm text-ash">

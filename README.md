@@ -1,8 +1,12 @@
 # The Advantrix — website
 
-A black-and-red, motion-led website for **The Advantrix** (digital marketing agency,
-Thiruvananthapuram), built around the geometry of the official logo: two angles (45° / 59°),
-parallelogram windows and a single red "advantage line".
+A minimal, motion-led website for **The Advantrix** (digital marketing agency,
+Thiruvananthapuram): black sections alternating with rounded off-white panels, light Geist
+typography, and the geometry of the official logo — two angles (45° / 59°), parallelogram
+windows and a single red "advantage line".
+
+Theme: wrap any section in `<div className="theme-light panel">` to make it an off-white rounded
+panel. Colour tokens flip inside it, and the header switches to dark text while over it.
 
 - **Research and direction:** [`docs/01-reference-analysis.md`](docs/01-reference-analysis.md) ·
   [`docs/02-creative-direction.md`](docs/02-creative-direction.md)
@@ -90,5 +94,5 @@ effects run through `gsap.matchMedia()`, so phones and reduced-motion users get 
 
 - Main JS ≈ 178 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
 - Images: AVIF and WebP at up to 5 widths, intrinsic sizes (no layout shift), lazy below the fold.
-- Fonts: three self-hosted variable woff2 files, preloaded, with metric-matched fallbacks.
+- Fonts: Geist + Geist Mono — two self-hosted variable woff2 files, preloaded, with a metric-matched fallback.
 - The hero canvas pauses off-screen and in background tabs; videos play only while visible.

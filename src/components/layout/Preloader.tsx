@@ -169,7 +169,7 @@ export function Preloader() {
 
       <div data-progress="" className="absolute inset-x-0 bottom-0 px-page pb-8">
         <div className="relative h-16">
-          <div data-counter="" className="absolute bottom-3 left-0 flex items-start font-display text-[44px] leading-none font-extrabold stretch-cond tabular-nums md:text-[64px]">
+          <div data-counter="" className="absolute bottom-3 left-0 flex items-start font-display font-extralight text-[32px] leading-none  tabular-nums md:text-[44px]">
             {[0, 1, 2].map((i) => (
               <span key={i} className="relative block h-[1em] w-[0.6em] overflow-hidden">
                 <span data-digit="" className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-300 ease-[var(--ease-out-expo)]">

@@ -27,7 +27,7 @@ export default function NotFound() {
       <Seo title="Page not found" path="/404" description="This page is off the line. Head back to The Advantrix home page." />
       <span data-nf-line="" className="pointer-events-none absolute top-1/2 left-1/2 h-[2px] w-[160vmax] origin-center -translate-x-1/2 -rotate-45 bg-red" aria-hidden />
       <div className="relative overflow-hidden">
-        <p data-nf="" className="font-display text-[clamp(8rem,32vw,30rem)] leading-[0.8] font-black tracking-[-0.06em] stretch-wide">
+        <p data-nf="" className="font-display font-extralight text-[clamp(5.5rem,20vw,16rem)] leading-[0.8]  tracking-[-0.06em]">
           404
         </p>
       </div>

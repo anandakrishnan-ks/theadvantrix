@@ -218,7 +218,7 @@ export function Hero() {
 
         {/* Headline */}
         <div data-title="" className="relative z-10 flex h-full flex-col justify-end px-page pt-24 pb-16 md:justify-center md:pt-16 md:pb-0">
-          <h1 id="hero-title" className="display pointer-events-none text-[13.2vw] leading-[0.86] select-none md:text-[min(8.9vw,10.5rem)]">
+          <h1 id="hero-title" className="display pointer-events-none text-[9.6vw] leading-[1.04] select-none md:text-[min(4.9vw,5.75rem)]">
             <span data-hero-line="" className="block">
               We make
             </span>

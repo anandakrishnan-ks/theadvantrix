@@ -36,7 +36,7 @@ export function CutReveal({ children, className, slant = 30, delay = 0, duration
     { scope: ref },
   );
   return (
-    <div ref={ref} className={cn('overflow-hidden', className)} data-reveal="">
+    <div ref={ref} className={cn('overflow-hidden rounded-media', className)} data-reveal="">
       {children}
     </div>
   );

@@ -80,7 +80,7 @@ export function FinalCta({ index = '09' }: { index?: string }) {
         <SectionLabel index={index}>Let’s talk</SectionLabel>
 
         <div className="relative my-16 grid items-center gap-10 xl:grid-cols-[1fr_auto]">
-          <h2 id="cta-title" className="display text-[clamp(2.6rem,7.4vw,8.75rem)] leading-[0.86]">
+          <h2 id="cta-title" className="display text-[clamp(2.1rem,4.4vw,4.75rem)] leading-[1.02]">
             <span data-cta-line="" className="block">
               Ready to take
             </span>
@@ -93,10 +93,10 @@ export function FinalCta({ index = '09' }: { index?: string }) {
               to="/contact"
               label="Contact"
               data-cta-btn=""
-              className="group relative flex size-40 items-center justify-center overflow-hidden rounded-full bg-red text-white md:size-52"
+              className="group relative flex size-32 items-center justify-center overflow-hidden rounded-full bg-red text-white md:size-40"
             >
               <span className="absolute inset-0 scale-0 rounded-full bg-bone transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100" aria-hidden />
-              <span data-magnetic-label="" className="relative flex max-w-[9rem] flex-col items-center gap-3 text-center font-display text-sm leading-tight font-bold uppercase stretch-wide transition-colors duration-500 group-hover:text-ink md:text-base">
+              <span data-magnetic-label="" className="relative flex max-w-[9rem] flex-col items-center gap-3 text-center font-sans text-base leading-tight font-normal uppercase transition-colors duration-500 group-hover:text-ink md:text-base">
                 <ArrowUpRight className="size-7 transition-transform duration-500 group-hover:rotate-45" />
                 Start a project
               </span>
@@ -108,7 +108,7 @@ export function FinalCta({ index = '09' }: { index?: string }) {
           <div data-cta-fade="" className="col-span-12 md:col-span-6">
             <p className="label mb-3 text-ash">Write to us</p>
             <div className="flex flex-wrap items-center gap-4">
-              <a href={`mailto:${site.email}`} className="link-line font-display text-[clamp(1.5rem,3.2vw,3rem)] font-bold tracking-[-0.03em] stretch-semi">
+              <a href={`mailto:${site.email}`} className="link-line font-display text-[clamp(1.2rem,1.9vw,1.85rem)] font-light tracking-[-0.03em]">
                 {site.email}
               </a>
               <button type="button" onClick={copy} className="label rounded-full border border-line-strong px-3 py-2 text-ash transition-colors hover:border-bone hover:text-bone" aria-live="polite">

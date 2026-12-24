@@ -57,23 +57,24 @@ section indices, CTA fills, focus rings and data highlights.
 
 ## 4. Typography
 
-- **Display:** Archivo Variable (self-hosted), weight 100–900, **width 62–125%**.
-  Headlines use `font-stretch: 125%` at weight 800 (expanded, technological);
-  numerals use condensed widths. The width axis is animated on hover for kinetic type.
-- **Text:** Geist Variable — calm, precise UI and body copy.
-- **Mono:** Geist Mono — telemetry labels, indices, key–value captions.
+Revised after review: **simple and minimal — light weights, normal width, sentence case.**
 
-Scale (fluid, `clamp`):
+- **Display & text:** Geist Variable (self-hosted), headlines at weight 300 (numerals 200),
+  tight tracking (−0.04em), sentence case, generous line-height (1.0–1.2).
+- **Mono:** Geist Mono — telemetry labels, indices, key–value captions (uppercase, tracked).
+- One family, two cuts: contrast comes from size, weight and the red accent, not from
+  heavy or expanded letterforms.
 
 | Role | Size | Notes |
 |---|---|---|
-| Mega | 11–19vw | Footer wordmark, hero lines |
-| H1 | 52–150px | Expanded 800, −0.04em |
-| H2 | 38–96px | Expanded 700 |
-| H3 | 24–44px | Normal width 600 |
-| Lead | 18–24px | Geist 400 |
-| Body | 16–17px | Geist 400, 1.6 |
-| Label | 11–12px | Geist Mono, uppercase, +0.08em |
+| Hero | 11vw mobile → 6.6vw desktop | Light 300, −0.04em |
+| H1 | 40–108px | Light 300 |
+| H2 | 34–76px | Light 300 |
+| H3 | 22–36px | Light 300 |
+| Statement | 26–50px | Light 300 |
+| Lead | 17–21px | Regular 400 |
+| Body | 16–17px | Regular 400, 1.6 |
+| Label | 11px | Geist Mono, uppercase, +0.09em |
 
 ## 5. Layout
 

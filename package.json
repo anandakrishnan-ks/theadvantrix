@@ -12,7 +12,6 @@
     "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@gsap/react": "^2.1.2",

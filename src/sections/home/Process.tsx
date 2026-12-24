@@ -74,7 +74,7 @@ export function Process({ index = '05' }: { index?: string }) {
   );
 
   return (
-    <section ref={root} id="process" data-section="05" data-label="Process" className="relative border-t border-line" aria-labelledby="process-title">
+    <section ref={root} id="process" data-section="05" data-label="Process" className="relative" aria-labelledby="process-title">
       {/* Desktop: pinned stage */}
       <div data-process-pin="" className="relative hidden h-[360vh] md:block md:motion-reduce:hidden">
         <div className="sticky top-0 flex h-svh flex-col justify-between px-page pt-[17vh] pb-[7vh]">
@@ -83,7 +83,7 @@ export function Process({ index = '05' }: { index?: string }) {
               <SectionLabel index={index} className="mb-6">
                 Process
               </SectionLabel>
-              <SplitReveal as="h2" id="process-title" className="display text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[0.92]">
+              <SplitReveal as="h2" id="process-title" className="display text-h2 leading-[1.02]">
                 From first call to <span className="text-red">compound growth.</span>
               </SplitReveal>
             </div>
@@ -93,8 +93,8 @@ export function Process({ index = '05' }: { index?: string }) {
           </div>
 
           <div className="grid-page items-center">
-            <div className="col-span-4 h-[clamp(7rem,15vw,15rem)] overflow-hidden" aria-hidden>
-              <div className="relative h-full font-display text-[clamp(7rem,15vw,15rem)] leading-none font-black stretch-cond">
+            <div className="col-span-4 h-[clamp(5rem,9vw,9rem)] overflow-hidden" aria-hidden>
+              <div className="relative h-full font-display font-extralight text-[clamp(5rem,9vw,9rem)] leading-none ">
                 {process.map((s) => (
                   <span key={s.step} data-num="" className="absolute inset-0 block">
                     {s.step}
@@ -112,7 +112,7 @@ export function Process({ index = '05' }: { index?: string }) {
                     </p>
                   </div>
                   <div className="overflow-hidden">
-                    <h3 data-stage-item="" className="display text-h3 stretch-wide">
+                    <h3 data-stage-item="" className="display text-h3">
                       {s.title}
                     </h3>
                   </div>
@@ -123,7 +123,7 @@ export function Process({ index = '05' }: { index?: string }) {
                   </div>
                   <ul className="mt-7 flex flex-wrap gap-2">
                     {s.outputs.map((o) => (
-                      <li key={o} className="label rounded-full border border-line-strong px-3 py-1.5 text-bone/80">
+                      <li key={o} className="label rounded-full border border-line-strong px-3 py-1.5 text-soft">
                         {o}
                       </li>
                     ))}
@@ -171,7 +171,7 @@ export function Process({ index = '05' }: { index?: string }) {
               <p className="mt-4 text-ash">{s.body}</p>
               <ul className="mt-5 space-y-2">
                 {s.outputs.map((o) => (
-                  <li key={o} className="flex items-center gap-3 text-sm text-bone/85">
+                  <li key={o} className="flex items-center gap-3 text-sm text-soft">
                     <TickGlyph className="h-2.5 text-red" />
                     {o}
                   </li>

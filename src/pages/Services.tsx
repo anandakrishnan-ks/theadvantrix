@@ -66,7 +66,7 @@ export default function Services() {
                       e.preventDefault();
                       scrollToTarget(`#${s.slug}`, -40);
                     }}
-                    className="group flex items-center gap-3 text-sm text-bone/80 hover:text-bone"
+                    className="group flex items-center gap-3 text-sm text-soft hover:text-bone"
                   >
                     <span className="label text-red-hot">{s.code.slice(-2)}</span>
                     <span className="link-line">{s.title}</span>
@@ -78,11 +78,11 @@ export default function Services() {
         }
       />
 
-      <div className="px-page">
+      <div className="theme-light panel px-page">
         {services.map((s, i) => {
           const flip = i % 2 === 1;
           return (
-            <section key={s.slug} id={s.slug} data-chapter="" className="grid-page scroll-mt-24 gap-y-10 border-t border-line py-[clamp(4rem,9vw,9rem)]" aria-labelledby={`${s.slug}-title`}>
+            <section key={s.slug} id={s.slug} data-chapter="" className="grid-page scroll-mt-24 gap-y-10 border-t border-line py-[clamp(4rem,9vw,9rem)] first:border-t-0" aria-labelledby={`${s.slug}-title`}>
               <div className={cn('relative col-span-12 md:col-span-5', flip && 'md:order-2 md:col-start-8')}>
                 <div className="md:sticky md:top-28">
                   <CutReveal className="relative aspect-[4/3] w-full bg-graphite">
@@ -97,13 +97,13 @@ export default function Services() {
                 </div>
               </div>
               <div className={cn('relative col-span-12 md:col-span-6', flip ? 'md:order-1 md:col-start-1' : 'md:col-start-7')}>
-                <span data-ch-code="" className="pointer-events-none absolute -top-8 right-0 font-display text-[clamp(5rem,12vw,12rem)] leading-none font-black text-transparent stretch-cond select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.12)]" aria-hidden>
+                <span data-ch-code="" className="pointer-events-none absolute -top-8 right-0 font-display text-[clamp(3.5rem,7vw,7rem)] leading-none font-extralight text-faint select-none" aria-hidden>
                   {s.code.slice(-2)}
                 </span>
                 <p data-ch-item="" className="label mb-6 text-red-hot">
                   {s.code} — {s.short}
                 </p>
-                <SplitReveal as="h2" id={`${s.slug}-title`} className="display relative text-[clamp(2.25rem,5vw,5rem)] leading-[0.92]">
+                <SplitReveal as="h2" id={`${s.slug}-title`} className="display relative text-[clamp(1.75rem,3vw,3rem)] leading-[1.02]">
                   {s.title}
                 </SplitReveal>
                 <p data-ch-item="" className="mt-8 text-lead text-bone">
@@ -116,7 +116,7 @@ export default function Services() {
                   <p className="label mb-5 text-smoke">What you get</p>
                   <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {s.deliverables.map((d) => (
-                      <li key={d} className="flex items-center gap-3 text-bone/85">
+                      <li key={d} className="flex items-center gap-3 text-soft">
                         <TickGlyph className="h-2.5 shrink-0 text-red" />
                         {d}
                       </li>

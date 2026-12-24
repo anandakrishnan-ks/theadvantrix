@@ -15,17 +15,17 @@ const WIDTHS = ['md:w-[62vw]', 'md:w-[50vw]', 'md:w-[44vw]', 'md:w-[52vw]', 'md:
 export function ProjectVisual({ p, sizes }: { p: Project; sizes: string }) {
   if (p.cover) return <Img src={p.cover} alt={`${p.client} — ${p.discipline}`} fill sizes={sizes} />;
   return (
-    <div className="absolute inset-0 flex flex-col justify-between bg-graphite p-6 md:px-[12%] md:py-8">
+    <div className="theme-dark absolute inset-0 flex flex-col justify-between bg-graphite p-6 md:px-[12%] md:py-8">
       <div className="flex items-center justify-between">
         <span className="label text-ash">{p.flow?.title}</span>
         <LogoMark className="h-3 w-auto opacity-60" mono="#545454" />
       </div>
-      <div className={cn('mx-auto flex w-[46%] max-w-[260px] items-center justify-center rounded-sm p-5', p.logoTone === 'light' ? 'bg-transparent' : 'bg-white')}>
+      <div className={cn('mx-auto flex w-[46%] max-w-[260px] items-center justify-center rounded-xl p-5', p.logoTone === 'light' ? 'bg-transparent' : 'bg-white')}>
         {p.logo && <Img src={p.logo} alt={`${p.client} logo`} sizes="260px" />}
       </div>
       <ol className="grid gap-1.5">
         {p.flow?.steps.map((s, i) => (
-          <li key={s} className="label flex items-center gap-3 text-bone/80">
+          <li key={s} className="label flex items-center gap-3 text-soft">
             <span className="text-red-hot">{pad(i + 1)}</span>
             <span className="h-px w-4 bg-line-strong" />
             {s}
@@ -137,11 +137,11 @@ export function WorkGallery() {
           <article key={p.slug} className={cn('group relative flex shrink-0 flex-col justify-center md:py-[10vh]', WIDTHS[i])}>
             <TLink to={`/work/${p.slug}`} label={p.client} className="block" data-cursor="view" aria-label={`${p.client} — view case study`}>
               <div data-skew="" className="relative">
-                <span className="pointer-events-none absolute -top-[0.66em] -left-[0.04em] z-10 font-display text-[clamp(4.5rem,9vw,10rem)] leading-none font-black text-transparent stretch-cond select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.3)]" aria-hidden>
+                <span className="pointer-events-none absolute -top-[0.66em] -left-[0.04em] z-10 font-display text-[clamp(3.25rem,6vw,6.5rem)] leading-none font-extralight text-faint select-none" aria-hidden>
                   {p.index}
                 </span>
                 <div className="hidden md:block">
-                  <div data-frame="" className="relative h-[52vh] overflow-hidden bg-graphite">
+                  <div data-frame="" className="relative h-[52vh] overflow-hidden rounded-media bg-graphite">
                     <div data-frame-media="" className="absolute inset-0 transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
                       <ProjectVisual p={p} sizes="(min-width: 768px) 60vw, 100vw" />
                     </div>
@@ -162,7 +162,7 @@ export function WorkGallery() {
                     {p.discipline}
                   </p>
                   <div className="overflow-hidden">
-                    <h3 data-panel-title="" className="font-display text-[clamp(1.75rem,3.2vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.035em] uppercase stretch-semi">
+                    <h3 data-panel-title="" className="font-display text-[clamp(1.35rem,2.1vw,2.1rem)] leading-[1.02] font-light tracking-[-0.035em]">
                       {p.client}
                     </h3>
                   </div>
@@ -180,7 +180,7 @@ export function WorkGallery() {
         <div className="flex shrink-0 items-center md:w-[34vw] md:pr-[4vw]">
           <TLink to="/work" label="Work" className="group block w-full border-t border-line-strong pt-8">
             <p className="label mb-6 text-ash">{pad(projects.length)} projects · full archive</p>
-            <span className="flex items-center justify-between gap-6 font-display text-[clamp(2.25rem,4.6vw,5rem)] leading-[0.9] font-extrabold uppercase stretch-wide transition-colors duration-500 group-hover:text-red">
+            <span className="flex items-center justify-between gap-6 font-display text-[clamp(1.75rem,2.8vw,3rem)] leading-[1.02] font-light transition-colors duration-500 group-hover:text-red">
               All work
               <ArrowRight className="size-[0.8em] transition-transform duration-500 group-hover:translate-x-2" />
             </span>

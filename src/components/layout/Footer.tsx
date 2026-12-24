@@ -10,7 +10,7 @@ import { ArrowUpRight } from '@/components/ui/Arrow';
 import { SampleBadge } from '@/components/ui/SectionLabel';
 import { TLink } from './Transition';
 
-const WORD = 'ADVANTRIX';
+const WORD = 'Advantrix';
 
 /**
  * Footer as a ruled cell grid (blueprint honesty), resolving into a full-width
@@ -57,7 +57,7 @@ export function Footer() {
           <TLink
             to="/contact"
             label="Contact"
-            className="group mt-8 inline-flex items-center gap-3 font-display text-xl font-bold uppercase stretch-wide hover:text-red"
+            className="group mt-8 inline-flex items-center gap-3 font-display text-2xl font-light tracking-[-0.02em] hover:text-red"
           >
             Start a project
             <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:rotate-45" />
@@ -145,7 +145,7 @@ export function Footer() {
       </div>
 
       <div data-word="" className="relative overflow-hidden px-page pt-[6vw]" aria-hidden>
-        <div className="flex justify-between overflow-hidden font-display text-[calc((100vw-2*var(--spacing-page))/7.7)] leading-[0.78] font-black tracking-[-0.05em] uppercase stretch-wide">
+        <div className="flex overflow-hidden font-display text-[clamp(3.5rem,11vw,11rem)] leading-[1] font-extralight tracking-[-0.06em]">
           {WORD.split('').map((ch, i) => (
             <span key={i} data-letter="" className="inline-block">
               {ch}

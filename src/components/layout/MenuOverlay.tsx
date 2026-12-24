@@ -102,7 +102,7 @@ export function MenuOverlay() {
                     onFocus={() => setPreview(i)}
                     tabIndex={open ? 0 : -1}
                     className={cn(
-                      'display block whitespace-nowrap text-[clamp(1.9rem,8.4vw,3rem)] leading-[0.95] md:text-[clamp(2.3rem,5.8vw,6.25rem)] transition-[color,font-stretch] duration-500 ease-[var(--ease-out-expo)] hover:text-red focus-visible:text-red',
+                      'display block whitespace-nowrap text-[clamp(1.75rem,7.4vw,2.6rem)] leading-[1.1] md:text-[clamp(2rem,3.8vw,4rem)] transition-[color,font-stretch] duration-500 ease-[var(--ease-out-expo)] hover:text-red focus-visible:text-red',
                       i === current ? 'text-bone' : 'text-bone/55',
                     )}
                     aria-current={i === current ? 'page' : undefined}

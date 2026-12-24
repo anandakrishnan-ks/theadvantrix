@@ -4,14 +4,6 @@
 /*  Fonts (self-hosted variable, latin subset)                          */
 /* ------------------------------------------------------------------ */
 @font-face {
-  font-family: "Archivo";
-  src: url("/fonts/archivo-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: "Geist";
   src: url("/fonts/geist-var.woff2") format("woff2");
   font-weight: 100 900;
@@ -25,14 +17,7 @@
   font-style: normal;
   font-display: swap;
 }
-/* Metric-matched fallbacks keep the swap from shifting layout */
-@font-face {
-  font-family: "Archivo Fallback";
-  src: local("Arial");
-  size-adjust: 104%;
-  ascent-override: 88%;
-  descent-override: 22%;
-}
+/* Metric-matched fallback keeps the swap from shifting layout */
 @font-face {
   font-family: "Geist Fallback";
   src: local("Arial");
@@ -63,36 +48,38 @@
   --color-ash: #8c8c8c;
   --color-smoke: #777777;
 
-  --font-display: "Archivo", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-label: 0.6875rem;
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.09em;
-  --text-mega: clamp(4rem, 17.2vw, 22rem);
-  --text-mega--line-height: 0.8;
-  --text-h1: clamp(2.3rem, 8.6vw, 9.25rem);
-  --text-h1--line-height: 0.88;
-  --text-h2: clamp(2.1rem, 5.6vw, 6rem);
-  --text-h2--line-height: 0.92;
-  --text-h3: clamp(1.5rem, 2.6vw, 2.75rem);
-  --text-h3--line-height: 1.02;
-  --text-lead: clamp(1.125rem, 1.55vw, 1.5rem);
-  --text-lead--line-height: 1.45;
-  --text-statement: clamp(1.75rem, 3.6vw, 3.75rem);
-  --text-statement--line-height: 1.08;
+  --text-mega: clamp(4rem, 15vw, 18rem);
+  --text-mega--line-height: 0.9;
+  --text-h1: clamp(2.25rem, 4.6vw, 4.75rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.75rem, 3.1vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.25rem, 1.7vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1rem, 1.15vw, 1.15rem);
+  --text-lead--line-height: 1.6;
+  --text-statement: clamp(1.35rem, 2.3vw, 2.35rem);
+  --text-statement--line-height: 1.3;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-cut: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --radius-media: clamp(0.875rem, 1.4vw, 1.375rem);
 
   --breakpoint-xs: 30rem;
   --breakpoint-3xl: 112rem;
 
   --spacing-gutter: clamp(1rem, 2vw, 2rem);
   --spacing-page: clamp(1.25rem, 4vw, 4rem);
-  --spacing-section: clamp(6rem, 14vw, 14rem);
+  --spacing-section: clamp(5rem, 11vw, 10rem);
 }
 
 /* ------------------------------------------------------------------ */
@@ -129,10 +116,8 @@
 }
 @utility display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: -0.04em;
 }
 @utility hairline {
   border-color: var(--color-line);
@@ -145,6 +130,16 @@
 @utility text-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-line-strong);
+}
+/* Token-based tints (opacity modifiers on theme colours get inlined, so they would not flip in light panels) */
+@utility text-faint {
+  color: color-mix(in srgb, var(--color-bone) 10%, transparent);
+}
+@utility text-dim {
+  color: color-mix(in srgb, var(--color-bone) 22%, transparent);
+}
+@utility text-soft {
+  color: color-mix(in srgb, var(--color-bone) 82%, transparent);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -170,8 +165,8 @@
   body {
     min-height: 100svh;
     overflow-x: clip;
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
   ::selection {
     background: var(--color-red);
@@ -239,10 +234,10 @@ html.js:not(.reduced-motion) [data-reveal] {
 }
 
 /* SplitText line masks */
+[class*="split-line-mask"],
 .split-mask {
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 /* Film grain overlay (static SVG noise, GPU-cheap) */
@@ -327,4 +322,64 @@ html.js:not(.reduced-motion) [data-reveal] {
   .grain::after {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Light theme — off-white panels between the dark sections.          */
+/*  Overrides the colour tokens inside the panel, so every utility     */
+/*  (text-bone, bg-ink, border-line…) flips automatically.             */
+/* ------------------------------------------------------------------ */
+.theme-light {
+  --color-ink: #f3f1ec;
+  --color-coal: #ebe8e2;
+  --color-graphite: #e3e0d9;
+  --color-steel: #d2cec6;
+  --color-bone: #121212;
+  --color-ash: #5a5a5a;
+  --color-smoke: #707070;
+  --color-line: rgb(0 0 0 / 0.09);
+  --color-line-strong: rgb(0 0 0 / 0.16);
+  --color-red-hot: #c8141d;
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+}
+.theme-light ::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+/* Rounded panel inset from the page edges */
+.panel {
+  margin-inline: clamp(0.5rem, 1vw, 0.875rem);
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.panel + .panel {
+  margin-top: clamp(0.5rem, 1vw, 0.875rem);
+}
+
+/* Header turns dark-on-light while it sits over an off-white panel */
+.site-header[data-tone="light"][data-menu="closed"] {
+  --color-ink: #f3f1ec;
+  --color-bone: #121212;
+  --color-ash: #5a5a5a;
+  --color-smoke: #707070;
+  --color-line: rgb(0 0 0 / 0.09);
+  --color-line-strong: rgb(0 0 0 / 0.16);
+  --color-red-hot: #c8141d;
+}
+
+/* Force the dark palette inside a light panel (e.g. project cards) */
+.theme-dark {
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-graphite: #141414;
+  --color-steel: #232323;
+  --color-bone: #f3f1ec;
+  --color-ash: #8c8c8c;
+  --color-smoke: #777777;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-red-hot: #ff4a3d;
+  color: var(--color-bone);
 }

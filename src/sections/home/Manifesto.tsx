@@ -74,15 +74,15 @@ export function Manifesto() {
           </div>
         </div>
         <div className="col-span-12 lg:col-span-9">
-          <p data-manifesto="" className="font-display text-statement font-semibold tracking-[-0.025em] text-bone stretch-semi">
+          <p data-manifesto="" className="font-display text-statement font-light tracking-[-0.025em] text-bone">
             <W>We are four friends who started The Advantrix to give businesses </W>
             <span className="text-red">one partner</span>
-            <W> for everything digital. Strategy, design, film</W>
+            <W> for everything digital. Strategy, design, film </W>
             <Pill src="production/sm-hero" video="/video/hero-loop.mp4" />
-            <W>and code sit in the same room — so a logo becomes a website,</W>
+            <W> and code sit in the same room — so a logo becomes a website, </W>
             <Pill src="projects/starglass/sg-hero" />
-            <W>a website becomes a campaign, and nothing gets lost </W>
-            <W>between agencies.</W>
+            <W> a website becomes a campaign, and nothing gets lost </W>
+            <W>between agencies. </W>
             <Pill src="services/ai-integration" />
           </p>
           <div className="mt-14 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">

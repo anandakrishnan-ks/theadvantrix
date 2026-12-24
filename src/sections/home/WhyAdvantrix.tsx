@@ -106,7 +106,7 @@ export function WhyAdvantrix() {
               </div>
               <div>
                 <div className="overflow-hidden">
-                  <h3 data-value-item="" className="display text-[clamp(2rem,4.4vw,4.25rem)] leading-[0.92]">
+                  <h3 data-value-item="" className="display text-[clamp(1.5rem,2.4vw,2.4rem)] leading-[1.02]">
                     {v.title}
                   </h3>
                 </div>

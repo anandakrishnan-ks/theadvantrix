@@ -68,7 +68,7 @@ function CaseStudy({ p }: { p: P }) {
               <dt className="label mb-2 text-smoke">Services</dt>
               <dd className="flex flex-wrap gap-2">
                 {p.services.map((s) => (
-                  <span key={s} className="label rounded-full border border-line-strong px-3 py-1.5 text-bone/85">
+                  <span key={s} className="label rounded-full border border-line-strong px-3 py-1.5 text-soft">
                     {s}
                   </span>
                 ))}
@@ -102,12 +102,12 @@ function CaseStudy({ p }: { p: P }) {
       </section>
 
       {/* Overview */}
-      <section className="grid-page gap-y-10 px-page py-section" aria-labelledby="overview-title">
+      <section className="theme-light panel mt-section grid-page gap-y-10 px-page py-section" aria-labelledby="overview-title">
         <div className="col-span-12 md:col-span-4">
           <SectionLabel index="02">Overview</SectionLabel>
         </div>
         <div className="col-span-12 md:col-span-8">
-          <SplitReveal as="h2" id="overview-title" className="font-display text-statement font-semibold tracking-[-0.025em] stretch-semi">
+          <SplitReveal as="h2" id="overview-title" className="font-display text-statement font-light tracking-[-0.025em]">
             {p.description}
           </SplitReveal>
           <ul className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
@@ -138,7 +138,7 @@ function CaseStudy({ p }: { p: P }) {
 
       {/* Flow (projects without photography) */}
       {p.flow && (
-        <section className="grid-page gap-y-10 border-t border-line px-page py-section" aria-labelledby="flow-title">
+        <section className="theme-light panel grid-page gap-y-10 px-page py-section" aria-labelledby="flow-title">
           <div className="col-span-12 md:col-span-4">
             <SectionLabel index="03">{p.flow.title}</SectionLabel>
             <h2 id="flow-title" className="display mt-8 text-h3">
@@ -153,7 +153,7 @@ function CaseStudy({ p }: { p: P }) {
                 <span data-flow-dot="" className="relative z-10 mt-1.5 block size-[15px] shrink-0 rotate-45 bg-steel" />
                 <div>
                   <p className="label mb-2 text-red-hot">Step {pad(i + 1)}</p>
-                  <p className="font-display text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[1.02] font-bold tracking-[-0.03em] uppercase stretch-semi">{s}</p>
+                  <p className="font-display text-[clamp(1.15rem,1.7vw,1.7rem)] leading-[1.02] font-light tracking-[-0.03em]">{s}</p>
                 </div>
               </li>
             ))}
@@ -206,7 +206,7 @@ function CaseStudy({ p }: { p: P }) {
               <p className="label mb-6 text-ash">
                 Next project — <span className="text-red-hot">{next.index}</span> / {total}
               </p>
-              <p className="display text-h2 transition-[font-stretch] duration-700 group-hover:stretch-normal">{next.client}</p>
+              <p className="display text-h2 transition-[font-stretch] duration-700">{next.client}</p>
             </div>
             <span className="flex size-20 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[background-color,border-color,transform] duration-500 group-hover:-rotate-45 group-hover:border-red group-hover:bg-red md:size-28">
               <ArrowRight className="size-6" />

@@ -64,8 +64,8 @@ export function LogoLockup({ className, compact = false }: { className?: string;
     <span className={cn('inline-flex items-center gap-3', className)}>
       <LogoMark className="h-[18px] w-auto shrink-0 md:h-5" />
       {!compact && (
-        <span className="font-display text-[13px] leading-none font-bold tracking-[0.02em] uppercase stretch-wide md:text-[14px]">
-          <span className="font-normal text-ash">The </span>Advantrix
+        <span className="font-sans text-[15px] leading-none font-normal tracking-[-0.01em]">
+          <span className="text-ash">The </span>Advantrix
         </span>
       )}
     </span>

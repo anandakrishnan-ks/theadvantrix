@@ -116,10 +116,10 @@ export default function Contact() {
         intro={<p>Tell us about your brand and what you need. We’ll come back within one working day with ideas and a plan.</p>}
       />
 
-      <section className="grid-page gap-y-16 px-page pb-section" aria-label="Enquiry">
+      <section className="theme-light panel grid-page gap-y-16 px-page py-[clamp(3rem,6vw,6rem)]" aria-label="Enquiry">
         <div className="col-span-12 lg:col-span-7">
           {status === 'sent' ? (
-            <div ref={done} className="border border-line p-8 md:p-12" role="status">
+            <div ref={done} className="rounded-media border border-line bg-coal p-8 md:p-12" role="status">
               <svg viewBox="0 0 64 64" className="size-16" aria-hidden>
                 <path data-check="" d="M10 34 L26 50 L54 14" fill="none" stroke="#DA1717" strokeWidth="4" strokeLinecap="square" />
               </svg>
@@ -237,22 +237,22 @@ export default function Contact() {
         </div>
 
         <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
-          <div className="space-y-px lg:sticky lg:top-28">
-            <div className="border border-line p-6">
+          <div className="space-y-3 lg:sticky lg:top-28">
+            <div className="rounded-media border border-line bg-coal p-6">
               <p className="label mb-3 text-smoke">Email</p>
-              <a href={`mailto:${site.email}`} className="link-line font-display text-[clamp(1.15rem,1.6vw,1.5rem)] font-bold tracking-[-0.02em] break-words stretch-semi">
+              <a href={`mailto:${site.email}`} className="link-line font-display text-[clamp(1.15rem,1.6vw,1.5rem)] font-light tracking-[-0.02em] break-words">
                 {site.email}
               </a>
             </div>
-            <div className="grid grid-cols-2">
-              <div className="border border-line p-6">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-media border border-line bg-coal p-6">
                 <p className="label mb-3 text-smoke">Phone</p>
                 <a href={site.phone.href} className="link-line text-bone">
                   {site.phone.display}
                 </a>
                 {site.phone.sample && <SampleBadge className="mt-3" />}
               </div>
-              <div className="border border-line p-6">
+              <div className="rounded-media border border-line bg-coal p-6">
                 <p className="label mb-3 text-smoke">WhatsApp</p>
                 <a href={site.whatsapp.href} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 text-bone">
                   <span className="link-line">Message us</span> <ArrowUpRight className="size-3.5" />
@@ -260,7 +260,7 @@ export default function Contact() {
                 {site.whatsapp.sample && <SampleBadge className="mt-3" />}
               </div>
             </div>
-            <div className="border border-line p-6">
+            <div className="rounded-media border border-line bg-coal p-6">
               <p className="label mb-3 text-smoke">Studio</p>
               <p className="text-bone">
                 {site.location.city}, {site.location.region}, {site.location.country}
@@ -270,7 +270,7 @@ export default function Contact() {
                 <span>{site.location.coords}</span>
               </p>
             </div>
-            <div className="border border-line p-6">
+            <div className="rounded-media border border-line bg-coal p-6">
               <p className="label mb-3 text-smoke">Founder & CEO</p>
               <p className="text-bone">{founders[0].name}</p>
               <p className="label mt-4 flex items-center gap-2 text-ash">
@@ -280,6 +280,7 @@ export default function Contact() {
           </div>
         </aside>
       </section>
+      <div className="h-section" aria-hidden />
     </div>
   );
 }

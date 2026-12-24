@@ -116,7 +116,7 @@ export default function Work() {
         }
       />
 
-      <section className="px-page pb-section" aria-label="Projects">
+      <section className="theme-light panel px-page py-[clamp(3rem,6vw,6rem)]" aria-label="Projects">
         <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {projectCategories.map((c) => (
             <button
@@ -141,7 +141,7 @@ export default function Work() {
               <WorkRow key={p.slug} p={p} onHover={() => setHover(p.slug)} />
             ))}
           </ul>
-          <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[16/10] w-[min(30vw,440px)] overflow-hidden lg:block" aria-hidden>
+          <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[16/10] w-[min(26vw,380px)] overflow-hidden rounded-media lg:block" aria-hidden>
             {projects.map((p) => (
               <div key={p.slug} className={cn('absolute inset-0 transition-[opacity,transform] duration-500', p.slug === hover ? 'scale-100 opacity-100' : 'scale-110 opacity-0')}>
                 <ProjectVisual p={p} sizes="440px" />
@@ -151,6 +151,7 @@ export default function Work() {
         </div>
       </section>
 
+      <div className="h-section" aria-hidden />
       <FinalCta index="02" />
     </div>
   );
@@ -159,23 +160,23 @@ export default function Work() {
 function WorkRow({ p, onHover }: { p: Project; onHover: () => void }) {
   return (
     <li data-work-row="" data-flip-id={p.slug} className="relative border-b border-line-strong" onPointerEnter={onHover}>
-      <TLink to={`/work/${p.slug}`} label={p.client} className="group relative grid grid-cols-12 items-center gap-x-gutter gap-y-4 overflow-hidden py-7 md:py-10" data-cursor="view">
+      <TLink to={`/work/${p.slug}`} label={p.client} className="group relative grid grid-cols-12 items-center gap-x-gutter gap-y-4 overflow-hidden rounded-xl py-6 md:py-8" data-cursor="view">
         <span className="absolute inset-y-0 -left-[10%] w-[120%] -translate-x-[105%] skew-x-[-31deg] bg-red transition-transform duration-700 ease-[var(--ease-cut)] group-hover:translate-x-0" aria-hidden />
         <span className="label relative col-span-2 text-ash transition-colors group-hover:text-white md:col-span-1">{p.index}</span>
-        <span className="relative col-span-10 font-display text-[clamp(1.75rem,4.6vw,4.75rem)] leading-[0.95] font-bold tracking-[-0.035em] uppercase transition-transform duration-700 ease-[var(--ease-out-expo)] stretch-normal group-hover:translate-x-4 md:col-span-6">
+        <span className="relative col-span-10 font-display text-[clamp(1.35rem,2.6vw,2.6rem)] leading-[1.02] font-light tracking-[-0.03em] transition-[transform,color] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:text-white md:col-span-6">
           {p.client}
         </span>
         <span className="relative col-span-12 text-sm text-ash transition-colors group-hover:text-white md:col-span-3">
-          <span className="block text-bone/90 group-hover:text-white">{p.discipline}</span>
+          <span className="block text-soft group-hover:text-white">{p.discipline}</span>
           {p.sector}
         </span>
         <span className="relative col-span-12 flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
           <span className="label text-smoke group-hover:text-white/80">{p.categories.join(' / ')}</span>
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[transform,border-color] duration-500 group-hover:rotate-45 group-hover:border-white">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[transform,border-color,color] duration-500 group-hover:rotate-45 group-hover:border-white group-hover:text-white">
             <ArrowUpRight />
           </span>
         </span>
-        <span className="relative col-span-12 block aspect-[16/10] overflow-hidden lg:hidden">
+        <span className="relative col-span-12 block aspect-[16/10] overflow-hidden rounded-media lg:hidden">
           <ProjectVisual p={p} sizes="100vw" />
         </span>
       </TLink>

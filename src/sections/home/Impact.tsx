@@ -10,7 +10,7 @@ const format = (v: number, p?: number) => (Number.isInteger(v) ? pad(v, p ?? 1) 
 /** Impact — rolling odometer figures in a ruled grid. Real facts first; samples are badged. */
 export function Impact({ index = '07' }: { index?: string }) {
   return (
-    <section id="impact" data-section="07" data-label="Impact" className="relative border-t border-line px-page py-section" aria-labelledby="impact-title">
+    <section id="impact" data-section="07" data-label="Impact" className="relative px-page py-section" aria-labelledby="impact-title">
       <div className="grid-page mb-16 gap-y-8 md:mb-24">
         <div className="col-span-12 md:col-span-8">
           <SectionLabel index={index} className="mb-8">
@@ -25,9 +25,9 @@ export function Impact({ index = '07' }: { index?: string }) {
         </SplitReveal>
       </div>
 
-      <dl className="grid grid-cols-1 border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((s, i) => (
-          <div key={s.label} className="group relative flex min-h-[15rem] flex-col justify-between border-r border-b border-line p-6 md:min-h-[19rem] md:p-8">
+          <div key={s.label} className="group relative flex min-h-[13rem] flex-col justify-between overflow-hidden rounded-media border border-line bg-coal p-6 md:min-h-[16rem] md:p-8">
             <div className="flex items-start justify-between gap-4">
               <dt className="label text-ash">
                 <span className="mr-2 text-red-hot">{pad(i + 1)}</span>
@@ -36,7 +36,7 @@ export function Impact({ index = '07' }: { index?: string }) {
               {s.sample && SHOW_SAMPLE_BADGES && <SampleBadge />}
             </div>
             <dd>
-              <span className="flex items-start font-display text-[clamp(5rem,10vw,9.5rem)] leading-[0.85] font-black tracking-[-0.04em] stretch-cond">
+              <span className="flex items-start font-display font-extralight text-[clamp(3.25rem,5.6vw,5.5rem)] leading-[1.02]  tracking-[-0.04em]">
                 {s.prefix}
                 <Odometer value={format(s.value, s.pad)} spins={1} delay={i * 0.05} />
                 <span className="text-red">{s.suffix}</span>

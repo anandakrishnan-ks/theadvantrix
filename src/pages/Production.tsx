@@ -83,7 +83,7 @@ export default function Production() {
         </CutReveal>
       </section>
 
-      <section className="px-page py-section" aria-labelledby="portfolio-title">
+      <section className="theme-light panel mt-section px-page py-section" aria-labelledby="portfolio-title">
         <div className="grid-page mb-14 gap-y-8 md:mb-20">
           <div className="col-span-12 md:col-span-7">
             <SectionLabel index="02" className="mb-8">
@@ -104,7 +104,7 @@ export default function Production() {
                 </div>
               </CutReveal>
               <div data-film-meta="" className="mt-5 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-xl font-bold tracking-[-0.02em] uppercase stretch-semi md:text-2xl">{f.title}</h3>
+                <h3 className="font-display text-lg font-light tracking-[-0.02em] md:text-xl">{f.title}</h3>
                 <span className="label shrink-0 text-ash">
                   <span className="text-red-hot">{pad(i + 1)}</span> {f.category}
                 </span>
@@ -114,7 +114,7 @@ export default function Production() {
         </ul>
       </section>
 
-      <section className="border-t border-line px-page py-section" aria-labelledby="howfilm-title">
+      <section className="px-page py-section" aria-labelledby="howfilm-title">
         <div className="mb-14 md:mb-20">
           <SectionLabel index="03" className="mb-8">
             From idea to screen
@@ -132,7 +132,7 @@ export default function Production() {
                 </div>
               </CutReveal>
               <p className="label mt-5 text-red-hot">{s.step}</p>
-              <h3 className="display mt-2 text-2xl stretch-semi">{s.title}</h3>
+              <h3 className="display mt-2 text-2xl">{s.title}</h3>
               <p className="mt-3 text-sm text-ash">{s.body}</p>
             </li>
           ))}

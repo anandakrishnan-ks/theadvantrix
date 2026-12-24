@@ -72,12 +72,12 @@ export default function About() {
         </CutReveal>
       </section>
 
-      <section className="grid-page gap-y-10 px-page py-section" aria-labelledby="story-title">
+      <section className="theme-light panel mt-section grid-page gap-y-10 px-page py-section" aria-labelledby="story-title">
         <div className="col-span-12 md:col-span-4">
           <SectionLabel index="02">Our story</SectionLabel>
         </div>
         <div className="col-span-12 md:col-span-8">
-          <SplitReveal as="h2" id="story-title" className="display text-[clamp(2.25rem,4.8vw,5rem)] leading-[0.92]">
+          <SplitReveal as="h2" id="story-title" className="display text-h2 leading-[1.02]">
             Built for brands that want an <span className="text-red">unfair advantage.</span>
           </SplitReveal>
           <SplitReveal as="p" className="mt-10 max-w-2xl text-lead text-ash">
@@ -86,20 +86,20 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-t border-line px-page py-section" aria-labelledby="values-title">
+      <section className="px-page py-section" aria-labelledby="values-title">
         <h2 id="values-title" className="sr-only">
           Our values
         </h2>
         <ol className="grid gap-[clamp(1rem,2vw,2rem)] md:grid-cols-3">
           {values.map((v, i) => (
-            <li key={v.title} data-value-card="" className="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden border border-line p-8">
+            <li key={v.title} data-value-card="" className="group relative flex min-h-[17rem] flex-col justify-between overflow-hidden rounded-media border border-line p-8">
               <span className="absolute inset-0 -translate-x-[110%] skew-x-[-31deg] scale-x-150 bg-red transition-transform duration-700 ease-[var(--ease-cut)] group-hover:translate-x-0" aria-hidden />
               <span className="relative flex items-center justify-between">
                 <span className="label text-red-hot group-hover:text-white">{pad(i + 1)}</span>
                 <TickGlyph className="text-red group-hover:text-white" active={i + 1} />
               </span>
               <span className="relative">
-                <span className="display block text-[clamp(1.75rem,2.6vw,2.6rem)] leading-[0.95]">{v.title}</span>
+                <span className="display block text-[clamp(1.35rem,1.9vw,1.9rem)] leading-[1.02]">{v.title}</span>
                 <span className="mt-4 block text-ash group-hover:text-white/90">{v.body}</span>
               </span>
             </li>
@@ -107,7 +107,7 @@ export default function About() {
         </ol>
       </section>
 
-      <section className="border-t border-line px-page py-section" aria-labelledby="founders-title">
+      <section className="theme-light panel px-page py-section" aria-labelledby="founders-title">
         <div className="mb-14 grid-page gap-y-8 md:mb-20">
           <div className="col-span-12 md:col-span-7">
             <SectionLabel index="03" className="mb-8">
@@ -122,22 +122,22 @@ export default function About() {
         <ul data-founders="" className="grid gap-[clamp(1rem,2vw,2rem)] sm:grid-cols-2 lg:grid-cols-4">
           {founders.map((f, i) => (
             <li key={f.name} data-founder="" className="group">
-              <div className="relative aspect-[3/4] overflow-hidden bg-coal [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-media bg-coal">
                 <span className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:28px_28px]" aria-hidden />
-                <span className="absolute inset-0 flex items-center justify-center font-display text-[clamp(6rem,11vw,10rem)] leading-none font-black text-transparent stretch-wide transition-[color,-webkit-text-stroke] duration-700 [-webkit-text-stroke:1px_rgb(255_255_255/0.25)] group-hover:text-red group-hover:[-webkit-text-stroke:1px_#DA1717]" aria-hidden>
+                <span className="absolute inset-0 flex items-center justify-center font-display text-[clamp(3.5rem,6vw,5.5rem)] leading-none font-extralight text-dim transition-colors duration-700 group-hover:text-red" aria-hidden>
                   {f.initials}
                 </span>
                 <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-red transition-[width] duration-700 ease-[var(--ease-out-expo)] group-hover:w-full" aria-hidden />
                 <span className="label absolute top-4 left-4 text-smoke">{pad(i + 1)}</span>
               </div>
-              <p className="mt-5 font-display text-xl font-bold tracking-[-0.02em] uppercase stretch-semi">{f.name}</p>
+              <p className="mt-5 font-display text-lg font-light tracking-[-0.02em]">{f.name}</p>
               <p className="mt-1 text-sm text-ash">{f.role}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="grid-page gap-y-8 border-t border-line px-page py-section" aria-labelledby="partner-title">
+      <section className="grid-page gap-y-8 px-page py-section" aria-labelledby="partner-title">
         <div className="col-span-12 md:col-span-4">
           <SectionLabel index="04">Production partner</SectionLabel>
         </div>
@@ -153,7 +153,9 @@ export default function About() {
         </div>
       </section>
 
-      <Impact index="05" />
+      <div className="theme-light panel">
+        <Impact index="05" />
+      </div>
       <FinalCta index="06" />
     </div>
   );

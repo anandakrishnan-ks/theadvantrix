@@ -29,18 +29,20 @@ export function Cursor() {
     const ry = gsap.quickTo(r, 'y', { duration: 0.5, ease: 'power3' });
 
     let state: CursorState = 'default';
+    let light = false;
     let visible = false;
 
-    const apply = (next: CursorState, text?: string) => {
-      if (next === state && !text) return;
+    const apply = (next: CursorState, text?: string, onLight = light) => {
+      if (next === state && !text && onLight === light) return;
       state = next;
+      light = onLight;
       const big = next === 'view' || next === 'play' || next === 'drag';
       l.textContent = text ?? LABELS[next] ?? '';
       gsap.to(r, {
         width: big ? 92 : next === 'link' ? 54 : 34,
         height: big ? 92 : next === 'link' ? 54 : 34,
         backgroundColor: big ? 'rgba(218,23,23,1)' : 'rgba(218,23,23,0)',
-        borderColor: big ? 'rgba(218,23,23,1)' : next === 'link' ? 'rgba(218,23,23,.9)' : 'rgba(243,241,236,.28)',
+        borderColor: big ? 'rgba(218,23,23,1)' : next === 'link' ? 'rgba(218,23,23,.9)' : onLight ? 'rgba(18,18,18,.35)' : 'rgba(243,241,236,.28)',
         autoAlpha: next === 'hide' ? 0 : 1,
         duration: 0.45,
         ease: 'expo',
@@ -51,12 +53,13 @@ export function Cursor() {
 
     const resolve = (target: EventTarget | null) => {
       const el = target instanceof Element ? target : null;
-      if (!el) return apply('default');
+      if (!el) return apply('default', undefined, false);
+      const onLight = Boolean(el.closest('.theme-light'));
       const tagged = el.closest<HTMLElement>('[data-cursor]');
-      if (tagged) return apply(tagged.dataset.cursor as CursorState, tagged.dataset.cursorLabel);
-      if (el.closest('input, textarea, select, [contenteditable]')) return apply('hide');
-      if (el.closest('a, button, [role="button"], label, summary')) return apply('link');
-      apply('default');
+      if (tagged) return apply(tagged.dataset.cursor as CursorState, tagged.dataset.cursorLabel, onLight);
+      if (el.closest('input, textarea, select, [contenteditable]')) return apply('hide', undefined, onLight);
+      if (el.closest('a, button, [role="button"], label, summary')) return apply('link', undefined, onLight);
+      apply('default', undefined, onLight);
     };
 
     const move = (e: PointerEvent) => {

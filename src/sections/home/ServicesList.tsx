@@ -109,7 +109,7 @@ export function ServicesList() {
                 <h3>
                   <button
                     type="button"
-                    className="group relative flex w-full items-center gap-4 overflow-hidden py-6 text-left md:gap-8 md:py-8"
+                    className="group relative flex w-full items-center gap-4 overflow-hidden rounded-xl py-5 text-left md:gap-8 md:py-6"
                     aria-expanded={isOpen}
                     aria-controls={`svc-${s.slug}`}
                     id={`svc-btn-${s.slug}`}
@@ -122,24 +122,26 @@ export function ServicesList() {
                       )}
                       aria-hidden
                     />
-                    <span data-row-item="" className="label relative w-16 shrink-0 text-ash transition-colors duration-500 group-hover:text-white/80 md:w-24">
+                    <span data-row-item="" className={cn('label relative w-16 shrink-0 text-ash transition-colors duration-500 group-hover:text-white/80 md:w-24', isOpen && 'text-white/80')}>
                       {s.code}
                     </span>
-                    <span
-                      data-row-item=""
-                      className={cn(
-                        'relative flex-1 font-display text-[clamp(1.65rem,4.4vw,4.4rem)] leading-[0.95] font-bold tracking-[-0.035em] uppercase stretch-normal transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4',
-                        isOpen && 'translate-x-4',
-                      )}
-                    >
-                      {s.title}
+                    <span data-row-item="" className="relative flex-1">
+                      <span
+                        className={cn(
+                          'block font-display text-[clamp(1.2rem,2vw,1.9rem)] leading-[1.15] font-light tracking-[-0.03em] transition-[transform,color] duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3 group-hover:text-white',
+                          isOpen && 'text-white',
+                          isOpen && 'translate-x-3',
+                        )}
+                      >
+                        {s.title}
+                      </span>
                     </span>
-                    <span data-row-item="" className="relative hidden flex-col items-end gap-1 text-right text-sm text-ash transition-colors duration-500 group-hover:text-white lg:flex">
+                    <span data-row-item="" className={cn('relative hidden flex-col items-end gap-1 text-right text-sm text-ash transition-colors duration-500 group-hover:text-white lg:flex', isOpen && 'text-white')}>
                       {s.tags.map((t) => (
                         <span key={t}>{t}</span>
                       ))}
                     </span>
-                    <span data-row-item="" className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-500 group-hover:border-white">
+                    <span data-row-item="" className={cn('relative flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-500 group-hover:border-white group-hover:text-white', isOpen && 'border-white text-white')}>
                       <span className="absolute h-px w-3.5 bg-current" />
                       <span className={cn('absolute h-3.5 w-px bg-current transition-transform duration-500 ease-[var(--ease-cut)]', isOpen && 'rotate-90 scale-y-0')} />
                     </span>
@@ -158,12 +160,12 @@ export function ServicesList() {
                     <ul data-panel-item="" className="col-span-12 space-y-3 md:col-span-3 md:col-start-8">
                       <li className="label mb-4 text-smoke">Deliverables</li>
                       {s.deliverables.map((d) => (
-                        <li key={d} className="flex items-center gap-3 text-sm text-bone/85">
+                        <li key={d} className="flex items-center gap-3 text-sm text-soft">
                           <TickGlyph className="h-2.5 text-red" /> {d}
                         </li>
                       ))}
                     </ul>
-                    <div data-panel-item="" className="relative col-span-12 aspect-[4/3] overflow-hidden md:col-span-2 md:col-start-11 lg:hidden">
+                    <div data-panel-item="" className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-media md:col-span-2 md:col-start-11 lg:hidden">
                       <Img src={s.media} alt="" fill sizes="(min-width: 768px) 20vw, 90vw" />
                     </div>
                   </div>
@@ -175,7 +177,7 @@ export function ServicesList() {
         <span className="block h-px bg-line-strong" aria-hidden />
 
         {/* Cursor preview */}
-        <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[4/3] w-[min(26vw,360px)] overflow-hidden lg:block" aria-hidden>
+        <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[4/3] w-[min(22vw,300px)] overflow-hidden rounded-media lg:block" aria-hidden>
           {services.map((s, i) => (
             <div key={s.slug} className={cn('absolute inset-0 transition-[opacity,transform] duration-500', i === hover ? 'scale-100 opacity-100' : 'scale-110 opacity-0')}>
               <Img src={s.media} alt="" fill sizes="360px" />
