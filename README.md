@@ -1,0 +1,94 @@
+# The Advantrix — website
+
+A black-and-red, motion-led website for **The Advantrix** (digital marketing agency,
+Thiruvananthapuram), built around the geometry of the official logo: two angles (45° / 59°),
+parallelogram windows and a single red "advantage line".
+
+- **Research and direction:** [`docs/01-reference-analysis.md`](docs/01-reference-analysis.md) ·
+  [`docs/02-creative-direction.md`](docs/02-creative-direction.md)
+- **Stack:** React 19 · Vite 8 · TypeScript · Tailwind CSS v4 · GSAP 3.15 (ScrollTrigger,
+  SplitText, DrawSVG, Flip, ScrambleText, CustomEase) · Lenis · React Router · sharp (build-time images)
+- No WebGL. Every effect uses SVG, CSS transforms, clip-path or a single 2D canvas.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # typecheck → client build → SSR build → static pre-render into dist/
+npm run preview    # serve dist/ on http://localhost:4173
+npm run images     # re-generate responsive AVIF/WebP + src/data/media.generated.ts
+```
+
+`dist/` is a fully static site. Every route is pre-rendered (`/route/index.html` and `/route.html`)
+with its own title, description, canonical, Open Graph tags and real content, then hydrated.
+Deploy it to any static host (Netlify, Vercel, Cloudflare Pages, S3, nginx). `public/_headers`
+sets long-lived caching on Netlify and Cloudflare.
+
+## Before launch — replace the placeholders
+
+Everything marked as a sample renders with a red **Sample** badge until you replace it.
+
+| What | Where |
+|---|---|
+| Two sample statistics (creatives / month, ROAS) | `src/data/proof.ts` → `stats` (set `sample: false`) |
+| Three sample testimonials | `src/data/proof.ts` → `testimonials` (use real, approved quotes) |
+| Phone and WhatsApp number | `src/data/site.ts` → `phone`, `whatsapp` |
+| Social profile URLs | `src/data/site.ts` → `socials[].url` |
+| Contact form delivery | `src/data/site.ts` → `contactEndpoint` (e.g. a Formspree URL). Empty means the form opens the visitor's email app with the enquiry filled in. |
+| Hide every Sample badge at once | `src/data/site.ts` → `SHOW_SAMPLE_BADGES = false` |
+
+Founder portraits: the About page uses monogram cards. To add photos, put them in
+`../website/assets/images/site/`, run `npm run images`, and swap the monogram for `<Img>` in `src/pages/About.tsx`.
+
+## Content model
+
+- `src/data/site.ts`: business facts, navigation, founders, values
+- `src/data/services.ts`: the 8 services and the 4-stage process
+- `src/data/projects.ts`: case studies (cover, gallery, logo, or an animated "what we set up" flow)
+- `src/data/production.ts`: SAN Media films and the film-making process
+- `src/data/proof.ts`: statistics and testimonials
+
+**Add a project:** drop its images in `../website/assets/images/projects/<slug>/`, run
+`npm run images`, then add an entry to `projects.ts`. The work index, gallery, footer,
+sitemap and pre-render all pick it up automatically.
+
+## Architecture
+
+```
+src/
+  lib/          gsap.ts (single plugin registration + motion tokens), scroll.ts (Lenis handle),
+                store.ts (tiny external store: intro, menu, film, transition, section), media.ts
+  components/
+    brand/      Logo.tsx: exact official mark, lockup, tick glyph
+    layout/     Preloader, Header, MenuOverlay, Footer, Cursor, SmoothScroll,
+                Transition (logo-angle page wipe + TLink), FilmDialog
+    motion/     SplitReveal, CutReveal, Parallax, Magnetic, Odometer (reusable, self-cleaning)
+    sections/   PageHero
+    ui/         Img (AVIF/WebP picture), SectionLabel, SampleBadge, Marquee, Seo, Hud, icons
+  sections/home Hero (+ HeroField canvas), Manifesto, ServicesList, WorkGallery, FilmChapter,
+                Process, WhyAdvantrix, Impact, Testimonials, FinalCta
+  pages/        Home, Services, Work, Project, Production, About, Contact, NotFound
+  routes.ts     lazy page chunks + preloading during the page transition
+scripts/        optimize-images.mjs · prerender.mjs · og-image.mjs
+media-src/      generated atmosphere renders (source files for the image pipeline)
+```
+
+Every animation is created inside `useGSAP` (scoped and reverted on unmount). Scroll-heavy
+effects run through `gsap.matchMedia()`, so phones and reduced-motion users get lighter versions.
+
+## Motion and accessibility
+
+- `prefers-reduced-motion`: no pinning or scrubbing, no smooth scroll, no custom cursor,
+  content shown immediately, background video paused.
+- Touch devices: native scrolling (no Lenis), no cursor effects, vertical work list, static grain.
+- Keyboard: skip link, visible red focus rings, Esc closes the menu (focus returns to the
+  toggle), the accordion uses `aria-expanded` / `inert`, and testimonials respond to arrow keys.
+- Content is readable without JavaScript (pre-rendered HTML; reveals only hide when JS runs).
+
+## Performance
+
+- Main JS ≈ 178 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
+- Images: AVIF and WebP at up to 5 widths, intrinsic sizes (no layout shift), lazy below the fold.
+- Fonts: three self-hosted variable woff2 files, preloaded, with metric-matched fallbacks.
+- The hero canvas pauses off-screen and in background tabs; videos play only while visible.
