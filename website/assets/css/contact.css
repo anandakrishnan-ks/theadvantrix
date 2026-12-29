@@ -52,7 +52,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--red2);
+  border-color: var(--red-text);
   outline: none;
 }
 
@@ -95,7 +95,7 @@ textarea:focus {
 }
 
 .pick input:focus-visible+label {
-  outline: 2px solid var(--red2);
+  outline: 2px solid var(--red-text);
 }
 
 .contact-submit {
@@ -117,9 +117,9 @@ textarea:focus {
 }
 
 .ok.error {
-  border-color: rgba(224, 6, 42, .5);
-  background: rgba(224, 6, 42, .1);
-  color: #ffb3bf;
+  border-color: var(--red-border);
+  background: var(--red-tint);
+  color: var(--red-text);
 }
 
 .info {

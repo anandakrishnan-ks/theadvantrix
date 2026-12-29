@@ -13,7 +13,7 @@
   display: grid;
   place-items: center;
   position: relative;
-  background: radial-gradient(80% 80% at 70% 20%, rgba(224, 6, 42, .35), transparent 60%), linear-gradient(160deg, #17171b, #08080a);
+  background: radial-gradient(80% 80% at 70% 20%, rgba(255, 255, 255, .08), transparent 60%), linear-gradient(160deg, #17171b, #08080a);
   border-bottom: 1px solid var(--line);
 }
 
@@ -35,6 +35,6 @@
 }
 
 .mem span {
-  color: var(--red2);
+  color: var(--mute);
   font-size: 14px;
 }

@@ -4,10 +4,15 @@
   --bg2: #0b0b0d;
   --glass: rgba(255, 255, 255, .04);
   --line: rgba(255, 255, 255, .1);
+  --line-strong: rgba(255, 255, 255, .22);
   --ink: #f4f4f5;
   --mute: #9b9ba5;
-  --red: #e0062a;
-  --red2: #ff3355;
+  --red-channels: 218, 23, 23;
+  --red: rgb(var(--red-channels));
+  --red-hover: #bd1414;
+  --red-text: #ff6257;
+  --red-tint: rgba(var(--red-channels), .12);
+  --red-border: rgba(var(--red-channels), .45);
   --disp: Sora, Inter, system-ui, sans-serif;
 }
 
@@ -144,7 +149,7 @@ p {
 }
 
 .btn.red:hover {
-  background: var(--red2);
+  background: var(--red-hover);
   transform: translateY(-2px);
 }
 
@@ -164,7 +169,7 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--red2);
+  outline: 2px solid var(--red-text);
   outline-offset: 3px;
 }
 
@@ -233,7 +238,7 @@ p {
 .links a.on,
 .links a[aria-current="page"] {
   color: #fff;
-  background: rgba(224, 6, 42, .18);
+  background: rgba(255, 255, 255, .12);
 }
 
 .nav .btn {
@@ -409,7 +414,7 @@ p {
   bottom: clamp(48px, 7vw, 96px);
   width: 1px;
   height: 70px;
-  background: linear-gradient(var(--red), transparent);
+  background: linear-gradient(var(--line-strong), transparent);
   overflow: hidden;
 }
 
@@ -463,7 +468,7 @@ p {
 }
 
 .glass:hover {
-  border-color: rgba(224, 6, 42, .55);
+  border-color: var(--line-strong);
   background: rgba(255, 255, 255, .06);
 }
 
@@ -475,14 +480,22 @@ p {
   min-height: 250px;
 }
 
+#svcAll .svc[id] {
+  scroll-margin-top: 108px;
+}
+
+#svcAll .svc:target {
+  border-color: var(--red);
+}
+
 .svc .ic {
   width: 46px;
   height: 46px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(224, 6, 42, .5);
-  color: var(--red2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
 }
 
 .svc .ic svg {
@@ -819,7 +832,7 @@ footer {
 
 .big-cta b {
   font-weight: 600;
-  color: var(--red2);
+  color: var(--red-text);
 }
 
 .big-cta:hover b {
@@ -925,8 +938,8 @@ dialog button {
 
 #cur.hot .ring {
   transform: scale(1.6);
-  background: rgba(224, 6, 42, .22);
-  border-color: var(--red2);
+  background: var(--red-tint);
+  border-color: var(--red-text);
 }
 
 #cur.down .ring {
@@ -959,7 +972,7 @@ dialog button {
   pointer-events: none;
   width: 18px;
   height: 18px;
-  color: var(--red2);
+  color: var(--red-text);
 }
 
 .spark svg {
@@ -993,7 +1006,7 @@ dialog button {
   display: inline-flex;
   width: 18px;
   height: 18px;
-  color: var(--red2);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion:reduce) {

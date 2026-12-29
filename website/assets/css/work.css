@@ -81,9 +81,9 @@
   font-size: 13px;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 6, 42, .45);
-  color: #ffb0bd;
-  background: rgba(224, 6, 42, .08);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  background: var(--glass);
 }
 
 .gal {
@@ -188,7 +188,6 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 14px var(--red);
+  background: var(--mute);
   flex: none;
 }
