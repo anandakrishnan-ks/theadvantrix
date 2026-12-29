@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Fonts (self-hosted variable, latin subset)                          */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallback keeps the swap from shifting layout */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 94%;
+  descent-override: 24%;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-graphite: #141414;
+  --color-steel: #232323;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-red: #da1717;
+  --color-red-deep: #780b0b;
+  --color-red-hot: #ff4a3d;
+  --color-bone: #f3f1ec;
+  --color-ash: #8c8c8c;
+  --color-smoke: #777777;
+
+  --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.09em;
+  --text-mega: clamp(4rem, 15vw, 18rem);
+  --text-mega--line-height: 0.9;
+  --text-h1: clamp(2.25rem, 4.6vw, 4.75rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.75rem, 3.1vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.25rem, 1.7vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1rem, 1.15vw, 1.15rem);
+  --text-lead--line-height: 1.6;
+  --text-statement: clamp(1.35rem, 2.3vw, 2.35rem);
+  --text-statement--line-height: 1.3;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cut: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --radius-media: clamp(0.875rem, 1.4vw, 1.375rem);
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 112rem;
+
+  --spacing-gutter: clamp(1rem, 2vw, 2rem);
+  --spacing-page: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(5rem, 11vw, 10rem);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom utilities                                                    */
+/* ------------------------------------------------------------------ */
+@utility px-page {
+  padding-inline: var(--spacing-page);
+}
+@utility py-section {
+  padding-block: var(--spacing-section);
+}
+@utility stretch-wide {
+  font-stretch: 125%;
+}
+@utility stretch-semi {
+  font-stretch: 112%;
+}
+@utility stretch-normal {
+  font-stretch: 100%;
+}
+@utility stretch-cond {
+  font-stretch: 75%;
+}
+@utility stretch-ultra-cond {
+  font-stretch: 62%;
+}
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 450;
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+@utility hairline {
+  border-color: var(--color-line);
+}
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--spacing-gutter);
+}
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
+}
+/* Token-based tints (opacity modifiers on theme colours get inlined, so they would not flip in light panels) */
+@utility text-faint {
+  color: color-mix(in srgb, var(--color-bone) 10%, transparent);
+}
+@utility text-dim {
+  color: color-mix(in srgb, var(--color-bone) 22%, transparent);
+}
+@utility text-soft {
+  color: color-mix(in srgb, var(--color-bone) 82%, transparent);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-steel) var(--color-ink);
+  }
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: var(--color-white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red-hot);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img,
+  video,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Custom cursor: hide the native pointer only when the custom one is live */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select,
+html.has-cursor [contenteditable] {
+  cursor: text !important;
+}
+
+/* Progressive reveal targets: hidden only while JS is in charge */
+html.js:not(.reduced-motion) [data-reveal] {
+  visibility: hidden;
+}
+
+/* SplitText line masks */
+[class*="split-line-mask"],
+.split-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Film grain overlay (static SVG noise, GPU-cheap) */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* HUD corner brackets */
+.hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-line-strong);
+  pointer-events: none;
+}
+.hud-corner[data-pos="tl"] { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.hud-corner[data-pos="tr"] { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.hud-corner[data-pos="bl"] { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.hud-corner[data-pos="br"] { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+
+/* Underline link (animated along the 45° line language) */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: stop decorative loops */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .grain::after {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Touch devices: keep the grain static (saves a full-screen composited animation) */
+@media (hover: none), (pointer: coarse) {
+  .grain::after {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Light theme — off-white panels between the dark sections.          */
+/*  Overrides the colour tokens inside the panel, so every utility     */
+/*  (text-bone, bg-ink, border-line…) flips automatically.             */
+/* ------------------------------------------------------------------ */
+.theme-light {
+  --color-ink: #f3f1ec;
+  --color-coal: #ebe8e2;
+  --color-graphite: #e3e0d9;
+  --color-steel: #d2cec6;
+  --color-bone: #121212;
+  --color-ash: #5a5a5a;
+  --color-smoke: #707070;
+  --color-line: rgb(0 0 0 / 0.09);
+  --color-line-strong: rgb(0 0 0 / 0.16);
+  --color-red-hot: #c8141d;
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+}
+.theme-light ::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+/* Rounded panel inset from the page edges */
+.panel {
+  margin-inline: clamp(0.5rem, 1vw, 0.875rem);
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.panel + .panel {
+  margin-top: clamp(0.5rem, 1vw, 0.875rem);
+}
+
+/* Header turns dark-on-light while it sits over an off-white panel */
+.site-header[data-tone="light"][data-menu="closed"] {
+  --color-ink: #f3f1ec;
+  --color-bone: #121212;
+  --color-ash: #5a5a5a;
+  --color-smoke: #707070;
+  --color-line: rgb(0 0 0 / 0.09);
+  --color-line-strong: rgb(0 0 0 / 0.16);
+  --color-red-hot: #c8141d;
+}
+
+/* Force the dark palette inside a light panel (e.g. project cards) */
+.theme-dark {
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-graphite: #141414;
+  --color-steel: #232323;
+  --color-bone: #f3f1ec;
+  --color-ash: #8c8c8c;
+  --color-smoke: #777777;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-red-hot: #ff4a3d;
+  color: var(--color-bone);
+}
