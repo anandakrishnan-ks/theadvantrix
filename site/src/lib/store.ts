@@ -25,8 +25,6 @@ export interface AppState {
   menuOpen: boolean;
   filmOpen: boolean;
   transitioning: boolean;
-  /** Active home section for the header indicator. */
-  section: { index: string; label: string } | null;
 }
 
 export const appStore = createStore<AppState>({
@@ -34,7 +32,6 @@ export const appStore = createStore<AppState>({
   menuOpen: false,
   filmOpen: false,
   transitioning: false,
-  section: null,
 });
 
 export function useApp<S>(selector: (s: AppState) => S): S {

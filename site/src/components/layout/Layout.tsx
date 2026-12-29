@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Preloader } from './Preloader';
 import { Cursor } from './Cursor';
 import { Header } from './Header';
-import { MenuOverlay } from './MenuOverlay';
+import { MobileMenu } from './MobileMenu';
 import { Footer } from './Footer';
 import { FilmDialog } from './FilmDialog';
 
@@ -14,7 +14,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       <Preloader />
       <Header />
-      <MenuOverlay />
+      <MobileMenu />
       <div id="content">
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

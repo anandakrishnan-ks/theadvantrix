@@ -1,6 +1,3 @@
-import { useRef } from 'react';
-import { ScrollTrigger, useGSAP } from '@/lib/gsap';
-import { appStore } from '@/lib/store';
 import { site } from '@/data/site';
 import { Seo } from '@/components/ui/Seo';
 import { Hero } from '@/sections/home/Hero';
@@ -29,30 +26,9 @@ const jsonLd = {
 };
 
 export default function Home() {
-  const root = useRef<HTMLDivElement>(null);
-
-  // Feed the header's section indicator.
-  useGSAP(
-    () => {
-      const sections = Array.from(root.current!.querySelectorAll<HTMLElement>('[data-section]'));
-      const triggers = sections.map((el) =>
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 55%',
-          end: 'bottom 55%',
-          onToggle: (self) => self.isActive && appStore.set({ section: { index: el.dataset.section ?? '', label: el.dataset.label ?? '' } }),
-        }),
-      );
-      return () => {
-        triggers.forEach((t) => t.kill());
-        appStore.set({ section: null });
-      };
-    },
-    { scope: root },
-  );
 
   return (
-    <div ref={root}>
+    <div>
       <Seo title={site.name} path="/" jsonLd={jsonLd} />
       <Hero />
       <div className="theme-light panel">

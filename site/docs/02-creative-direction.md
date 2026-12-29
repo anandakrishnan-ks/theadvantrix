@@ -99,8 +99,8 @@ Revised after review: **simple and minimal — light weights, normal width, sent
 1. Text rises from a mask (lines/words/chars) — never fades in from nowhere.
 2. Media opens along a logo angle (clip-path), never pops.
 3. The red line *leads*: it draws first, then content follows it.
-4. Scroll-scrubbed motion is reserved for storytelling sections (hero window, work
-   gallery, film, process line). Everything else is triggered once.
+4. Scroll-scrubbed motion is reserved for storytelling sections (work gallery, film,
+   process line). The hero only drifts away (transform + opacity). Everything else is triggered once.
 5. Reduced motion → no pins, no scrub, instant end states, short opacity fades only.
 
 ## 7. Site architecture
@@ -108,10 +108,11 @@ Revised after review: **simple and minimal — light weights, normal width, sent
 **Home** (single choreographed scroll)
 1. **Preloader** — logo draws in red outline, fills, odometer rides the progress line;
    a 45° panel sweeps away to reveal the hero. Short version on repeat visits.
-2. **Hero / "Every second counts."** — HUD frame with live IST clock and coordinates,
-   an interactive 45° vector field that turns towards the cursor, expanded headline
-   rising line by line, the brand film inside a D-parallelogram window that opens to
-   full-bleed on scroll.
+2. **Hero / "Every second counts."** — one screen over the full-bleed brand film
+   (poster first, then a muted loop that plays only while visible). A directional
+   fade, a red glow and a faint grid keep the copy legible; the headline rises word
+   by word. On scroll the copy lifts and fades while the film drifts slower — no pin,
+   so there is never an empty screen between the hero and the next section.
 3. **Manifesto** — large paragraph lit word by word on scroll, inline media pills.
 4. **Services** — eight full-width rows; hover sweeps a red parallelogram, a preview
    follows the cursor, click expands an accordion.
@@ -137,18 +138,20 @@ About · Contact · 404 — all sharing the header, menu overlay, cursor, transi
 - **Custom cursor:** red dot + lagging ring; states `link`, `view`, `play`, `drag`.
   Fine pointers only.
 - **Magnetic buttons:** primary CTAs pull towards the cursor (strength 0.3–0.4).
-- **Menu overlay:** three logo parallelograms sweep in, links rise, hover shows an
-  image preview, live clock and contact details.
+- **Navigation:** ≥1024px, a glass pill of pages in the header centre (the current
+  page is a filled pill; Services opens a dropdown of all eight services) and a
+  "Contact us" pill. Below 1024px, a round menu button drops a floating glass card
+  with the services nested under Services.
 - **Page transitions:** the three logo pieces cover the screen along their own angles,
   then uncover the next page.
-- **Header:** hides on scroll down, returns on scroll up; section pill on Home.
+- **Header:** hides on scroll down, returns on scroll up.
 
 ## 9. Responsive strategy
 
 - **≥1280:** full choreography.
 - **768–1279:** pins kept, gallery narrower, cursor preview off on touch laptops.
 - **<768:** native scrolling (no Lenis), no horizontal pin (gallery becomes vertical
-  stacked reveals), field canvas at lower density, hero window opens on load,
+  stacked reveals), hero film framed towards the logo (object-position),
   accordion services, bottom-safe navigation.
 
 ## 10. Performance budget

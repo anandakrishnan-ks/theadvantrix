@@ -77,15 +77,15 @@ sitemap and pre-render all pick it up automatically.
 ```
 src/
   lib/          gsap.ts (single plugin registration + motion tokens), scroll.ts (Lenis handle),
-                store.ts (tiny external store: intro, menu, film, transition, section), media.ts
+                store.ts (tiny external store: intro, menu, film, transition), media.ts, base.ts
   components/
     brand/      Logo.tsx: exact official mark, lockup, tick glyph
-    layout/     Preloader, Header, MenuOverlay, Footer, Cursor, SmoothScroll,
+    layout/     Preloader, Header (pill nav + Services dropdown), MobileMenu, Footer, Cursor, SmoothScroll,
                 Transition (logo-angle page wipe + TLink), FilmDialog
     motion/     SplitReveal, CutReveal, Parallax, Magnetic, Odometer (reusable, self-cleaning)
     sections/   PageHero
     ui/         Img (AVIF/WebP picture), SectionLabel, SampleBadge, Marquee, Seo, Hud, icons
-  sections/home Hero (+ HeroField canvas), Manifesto, ServicesList, WorkGallery, FilmChapter,
+  sections/home Hero (full-bleed video), Manifesto, ServicesList, WorkGallery, FilmChapter,
                 Process, WhyAdvantrix, Impact, Testimonials, FinalCta
   pages/        Home, Services, Work, Project, Production, About, Contact, NotFound
   routes.ts     lazy page chunks + preloading during the page transition
@@ -107,7 +107,8 @@ effects run through `gsap.matchMedia()`, so phones and reduced-motion users get 
 
 ## Performance
 
-- Main JS ≈ 178 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
+- Main JS ≈ 176 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
 - Images: AVIF and WebP at up to 5 widths, intrinsic sizes (no layout shift), lazy below the fold.
 - Fonts: Geist + Geist Mono — two self-hosted variable woff2 files, preloaded, with a metric-matched fallback.
-- The hero canvas pauses off-screen and in background tabs; videos play only while visible.
+- The hero is one screen with no pin; scrolling away animates only transform and opacity.
+- Videos play only while visible (the hero film pauses as soon as it leaves the screen).
