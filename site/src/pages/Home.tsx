@@ -10,13 +10,15 @@ import { WhyAdvantrix } from '@/sections/home/WhyAdvantrix';
 import { Impact } from '@/sections/home/Impact';
 import { Testimonials } from '@/sections/home/Testimonials';
 import { FinalCta } from '@/sections/home/FinalCta';
+import { Faq } from '@/sections/home/Faq';
+import { faqJsonLd } from '@/data/faq';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const business = {
   '@type': 'ProfessionalService',
   name: site.name,
   url: site.url,
   email: site.email,
+  telephone: site.phone.e164,
   description: site.description,
   slogan: site.tagline,
   areaServed: 'IN',
@@ -29,7 +31,7 @@ export default function Home() {
 
   return (
     <div>
-      <Seo title={site.name} path="/" jsonLd={jsonLd} />
+      <Seo title={site.name} path="/" jsonLd={{ '@context': 'https://schema.org', '@graph': [business, faqJsonLd] }} />
       <Hero />
       <div className="theme-light panel">
         <Manifesto />
@@ -45,7 +47,8 @@ export default function Home() {
         <Impact />
         <Testimonials />
       </div>
-      <FinalCta />
+      <Faq />
+      <FinalCta index="10" />
     </div>
   );
 }

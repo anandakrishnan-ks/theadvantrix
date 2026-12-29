@@ -138,10 +138,17 @@ About · Contact · 404 — all sharing the header, menu overlay, cursor, transi
 - **Custom cursor:** red dot + lagging ring; states `link`, `view`, `play`, `drag`.
   Fine pointers only.
 - **Magnetic buttons:** primary CTAs pull towards the cursor (strength 0.3–0.4).
-- **Navigation:** ≥1024px, a glass pill of pages in the header centre (the current
-  page is a filled pill; Services opens a dropdown of all eight services) and a
-  "Contact us" pill. Below 1024px, a round menu button drops a floating glass card
-  with the services nested under Services.
+- **Navigation:** ≥1024px, a glass pill of pages in the header centre. One glass
+  highlight glides to whatever you point at and settles on the current page, with a
+  red tick cut at the 59° leg under it; labels roll on hover; the pill's bottom edge
+  fills red with scroll progress. Services opens a panel: the red line draws first,
+  the panel unfolds from it, a red marker follows the hovered service and its image
+  wipes in along the 59° angle while its code scrambles. "Contact us" floods red from
+  its arrow. Below 1024px, a round menu button grows a glass card out of itself
+  (circular clip): numbered rows, a services accordion, the logo as a faint outline.
+- **Footer:** a running band of the eight services that leans with scroll speed, a
+  45° line field drifting behind the grid, and the wordmark rising letter by letter
+  over a red rule.
 - **Page transitions:** the three logo pieces cover the screen along their own angles,
   then uncover the next page.
 - **Header:** hides on scroll down, returns on scroll up.

@@ -14,8 +14,8 @@ export const site = {
   description:
     'The Advantrix is a digital marketing agency in Thiruvananthapuram — branding, video production, performance marketing, SEO, social media, AI integration and website development, engineered by one team.',
   email: 'hello@theadvantrix.com',
-  phone: { display: '+91 00000 00000', href: 'tel:+910000000000', sample: true },
-  whatsapp: { href: 'https://wa.me/910000000000', sample: true },
+  phone: { display: '+91 94966 98703', href: 'tel:+919496698703', e164: '+919496698703', sample: false },
+  whatsapp: { href: 'https://wa.me/919496698703', sample: false },
   location: {
     city: 'Thiruvananthapuram',
     region: 'Kerala',
@@ -30,7 +30,7 @@ export const site = {
     { label: 'Instagram', short: 'IG', url: '', sample: true },
     { label: 'LinkedIn', short: 'IN', url: '', sample: true },
     { label: 'YouTube', short: 'YT', url: '', sample: true },
-    { label: 'WhatsApp', short: 'WA', url: '', sample: true },
+    { label: 'WhatsApp', short: 'WA', url: 'https://wa.me/919496698703', sample: false },
   ],
   /** Optional form endpoint (Formspree, Getform, your API). Empty = compose an email instead. */
   contactEndpoint: '',

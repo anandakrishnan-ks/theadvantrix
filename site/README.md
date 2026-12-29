@@ -52,8 +52,7 @@ Everything marked as a sample renders with a red **Sample** badge until you repl
 |---|---|
 | Two sample statistics (creatives / month, ROAS) | `src/data/proof.ts` → `stats` (set `sample: false`) |
 | Three sample testimonials | `src/data/proof.ts` → `testimonials` (use real, approved quotes) |
-| Phone and WhatsApp number | `src/data/site.ts` → `phone`, `whatsapp` |
-| Social profile URLs | `src/data/site.ts` → `socials[].url` |
+| Instagram, LinkedIn and YouTube URLs | `src/data/site.ts` → `socials[].url` |
 | Contact form delivery | `src/data/site.ts` → `contactEndpoint` (e.g. a Formspree URL). Empty means the form opens the visitor's email app with the enquiry filled in. |
 | Hide every Sample badge at once | `src/data/site.ts` → `SHOW_SAMPLE_BADGES = false` |
 
@@ -80,12 +79,12 @@ src/
                 store.ts (tiny external store: intro, menu, film, transition), media.ts, base.ts
   components/
     brand/      Logo.tsx: exact official mark, lockup, tick glyph
-    layout/     Preloader, Header (pill nav + Services dropdown), MobileMenu, Footer, Cursor, SmoothScroll,
+    layout/     Preloader, Header (gliding pill nav), ServicesMenu (preview panel), MobileMenu, Footer, Cursor, SmoothScroll,
                 Transition (logo-angle page wipe + TLink), FilmDialog
     motion/     SplitReveal, CutReveal, Parallax, Magnetic, Odometer (reusable, self-cleaning)
     sections/   PageHero
     ui/         Img (AVIF/WebP picture), SectionLabel, SampleBadge, Marquee, Seo, Hud, icons
-  sections/home Hero (full-bleed video), Manifesto, ServicesList, WorkGallery, FilmChapter,
+  sections/home Hero (full-bleed video), Faq (+ FAQPage JSON-LD from src/data/faq.ts), Manifesto, ServicesList, WorkGallery, FilmChapter,
                 Process, WhyAdvantrix, Impact, Testimonials, FinalCta
   pages/        Home, Services, Work, Project, Production, About, Contact, NotFound
   routes.ts     lazy page chunks + preloading during the page transition
@@ -107,7 +106,7 @@ effects run through `gsap.matchMedia()`, so phones and reduced-motion users get 
 
 ## Performance
 
-- Main JS ≈ 176 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
+- Main JS ≈ 181 KB gzip; each inner page is a 2–11 KB lazy chunk, preloaded on hover and during the wipe.
 - Images: AVIF and WebP at up to 5 widths, intrinsic sizes (no layout shift), lazy below the fold.
 - Fonts: Geist + Geist Mono — two self-hosted variable woff2 files, preloaded, with a metric-matched fallback.
 - The hero is one screen with no pin; scrolling away animates only transform and opacity.

@@ -86,3 +86,14 @@ export function TickGlyph({ className, active = 3 }: { className?: string; activ
     </svg>
   );
 }
+
+/** The mark as hairline outlines — a background graphic, never a substitute for the logo. */
+export function LogoOutline({ className }: { className?: string }) {
+  return (
+    <svg viewBox={LOGO_VIEWBOX} className={className} fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
+      {Object.values(LOGO_PIECES).map((points) => (
+        <polygon key={points} points={points} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  );
+}

@@ -1,118 +1,102 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { appStore, useApp } from '@/lib/store';
-import { cn } from '@/lib/utils';
+import { isCurrent } from '@/lib/nav';
+import { cn, prefersReducedMotion } from '@/lib/utils';
 import { navigation } from '@/data/site';
-import { services } from '@/data/services';
 import { LogoLockup } from '@/components/brand/Logo';
 import { ArrowRight } from '@/components/ui/Arrow';
+import { RollText } from '@/components/ui/RollText';
+import { ServicesMenu } from './ServicesMenu';
 import { TLink } from './Transition';
-
-/** True when `to` is the current page or one of its children (/work → /work/fair). */
-export const isCurrent = (to: string, pathname: string) =>
-  to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
 
 /** Pages in the centre pill; Contact is the button on the right. */
 const pillLinks = navigation.filter((n) => n.to !== '/contact');
 
-const pillItem = 'inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] transition-colors duration-300';
-const pillIdle = 'text-soft hover:text-bone';
-const pillOn = 'glass-active font-medium text-bone';
+const item = 'group relative z-10 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] transition-colors duration-300';
 
-function Chevron({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 12 12" className={cn('size-3', className)} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-      <path d="m3 4.5 3 3 3-3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+/**
+ * The centre pill. One glass highlight glides to whatever you point at and
+ * settles back on the current page; a red tick cut at the logo's 59° leg rides
+ * under it. The pill's bottom edge fills red as you read down the page.
+ */
+function PillNav({ pathname }: { pathname: string }) {
+  const list = useRef<HTMLUListElement>(null);
+  const glider = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const moveTo = useRef<(el: Element | null, instant?: boolean) => void>(() => {});
+
+  useGSAP(
+    () => {
+      const g = glider.current!;
+      const reduce = prefersReducedMotion();
+      moveTo.current = (el, instant = false) => {
+        if (!(el instanceof HTMLElement)) {
+          gsap.to(g, { autoAlpha: 0, duration: 0.25, overwrite: 'auto' });
+          return;
+        }
+        const to = { x: el.offsetLeft, width: el.offsetWidth };
+        const hidden = Number(gsap.getProperty(g, 'opacity')) < 0.05;
+        if (instant || hidden || reduce) {
+          gsap.set(g, to);
+          gsap.to(g, { autoAlpha: 1, duration: instant ? 0 : 0.25, overwrite: 'auto' });
+        } else {
+          gsap.to(g, { ...to, autoAlpha: 1, duration: 0.6, ease: 'expo', overwrite: 'auto' });
+        }
+      };
+
+      const setBar = gsap.quickSetter(bar.current, 'scaleX');
+      const st = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => setBar(self.progress) });
+      return () => st.kill();
+    },
+    { scope: list },
   );
-}
 
-/** "Services" with a dropdown of every service. Opens on hover, click or keyboard. */
-function ServicesMenu({ active }: { active: boolean }) {
-  const [open, setOpen] = useState(false);
-  const wrap = useRef<HTMLDivElement>(null);
-  const timer = useRef(0);
-  const { pathname } = useLocation();
+  const current = () => list.current?.querySelector('[data-current="true"]') ?? null;
 
-  useEffect(() => setOpen(false), [pathname]);
-
+  // Settle on the current page now, after the web font swaps in, and on resize.
   useEffect(() => {
-    if (!open) return;
-    const outside = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      wrap.current?.querySelector('button')?.focus();
-    };
-    const scroll = () => setOpen(false);
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', key);
-    window.addEventListener('scroll', scroll, { passive: true, once: true });
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', key);
-      window.removeEventListener('scroll', scroll);
-    };
-  }, [open]);
-
-  const enter = () => {
-    window.clearTimeout(timer.current);
-    setOpen(true);
-  };
-  const leave = () => {
-    timer.current = window.setTimeout(() => setOpen(false), 180);
-  };
+    const place = () => moveTo.current(current(), true);
+    place();
+    document.fonts?.ready.then(place);
+    const ro = new ResizeObserver(place);
+    ro.observe(list.current!);
+    return () => ro.disconnect();
+  }, [pathname]);
 
   return (
-    <div
-      ref={wrap}
-      className="relative"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && enter()}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && leave()}
-      onBlur={(e) => !wrap.current?.contains(e.relatedTarget as Node) && setOpen(false)}
+    <ul
+      ref={list}
+      className="relative flex items-center gap-0.5 rounded-full p-1"
+      onPointerLeave={() => moveTo.current(current())}
+      onBlur={(e) => !list.current?.contains(e.relatedTarget as Node) && moveTo.current(current())}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="services-menu"
-        onClick={() => setOpen((o) => !o)}
-        className={cn(pillItem, active ? pillOn : pillIdle)}
-      >
-        Services <Chevron className={cn('transition-transform duration-300', open && 'rotate-180')} />
-      </button>
+      {/* The glass lives on its own layer: an element with backdrop-filter becomes the
+          "backdrop root" for everything inside it, so the Services panel could only
+          blur the pill, not the page, if the list itself carried the blur. */}
+      <span className="glass-pill pointer-events-none absolute inset-0 rounded-full" aria-hidden />
+      <span ref={glider} className="glass-active absolute top-1 bottom-1 left-0 rounded-full opacity-0" aria-hidden>
+        <span className="absolute bottom-[3px] left-1/2 h-[2px] w-3 -translate-x-1/2 -skew-x-[31deg] bg-red" />
+      </span>
+      <span ref={bar} className="pointer-events-none absolute inset-x-6 -bottom-px h-px origin-left scale-x-0 bg-gradient-to-r from-red/10 via-red to-red" aria-hidden />
 
-      <div
-        id="services-menu"
-        data-open={open}
-        className={cn(
-          'theme-dark glass-panel absolute top-full left-1/2 mt-3 w-[17rem] -translate-x-1/2 rounded-2xl p-2',
-          'transition-[opacity,translate,visibility] duration-300 ease-[var(--ease-out-expo)]',
-          'before:absolute before:inset-x-0 before:-top-3 before:h-3', // hover bridge across the gap
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1.5 opacity-0',
-        )}
-      >
-        <TLink to="/services" label="Services" className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-bone transition-colors hover:bg-white/[0.06]">
-          All services
-          <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </TLink>
-        <div className="mx-3 my-1.5 h-px bg-line" />
-        <ul>
-          {services.map((s, i) => (
-            <li key={s.slug}>
-              <TLink
-                to={`/services#${s.slug}`}
-                label="Services"
-                className="flex items-baseline gap-3 rounded-xl px-3 py-2 text-[13px] text-ash transition-colors hover:bg-white/[0.06] hover:text-bone"
-              >
-                <span className="label w-4 shrink-0 text-smoke tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                {s.title}
+      {pillLinks.map((link) => {
+        const on = isCurrent(link.to, pathname);
+        const cls = cn(item, on ? 'font-medium text-bone' : 'text-soft hover:text-bone');
+        return (
+          <li key={link.to} data-current={on} onPointerEnter={(e) => moveTo.current(e.currentTarget)} onFocus={(e) => moveTo.current(e.currentTarget)}>
+            {link.to === '/services' ? (
+              <ServicesMenu className={cls} />
+            ) : (
+              <TLink to={link.to} label={link.label} aria-current={on ? 'page' : undefined} className={cls}>
+                <RollText>{link.label}</RollText>
               </TLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -193,49 +177,44 @@ export function Header() {
       data-menu={menuOpen ? 'open' : 'closed'}
       className="site-header group/header fixed inset-x-0 top-0 z-[110] px-page text-bone transition-[color] duration-500"
     >
-      <div
-        className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 -bottom-6 -z-10 bg-gradient-to-b from-[color-mix(in_srgb,var(--color-ink)_94%,transparent)] via-[color-mix(in_srgb,var(--color-ink)_72%,transparent)] to-transparent opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/header:opacity-100',
-          menuOpen && 'opacity-0!',
-        )}
-      />
       <div className="relative flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <div data-head-item="">
-          <TLink to="/" label="Home" className="flex items-center py-2" aria-label="The Advantrix — home">
-            <LogoLockup />
+          {/* Once scrolled, the logo gets its own glass pill (no full-width band that would
+              wash over the page). The negative margin keeps the logo exactly where it was. */}
+          <TLink to="/" label="Home" className="relative -ml-4 flex h-11 items-center rounded-full px-4" aria-label="The Advantrix — home">
+            <span
+              className={cn(
+                'glass-pill absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/header:opacity-100',
+                menuOpen && 'opacity-0!',
+              )}
+              aria-hidden
+            />
+            <LogoLockup className="relative" />
           </TLink>
         </div>
 
         <nav data-head-item="" aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-          <ul className="glass-pill flex items-center gap-0.5 rounded-full p-1">
-            {pillLinks.map((item) => {
-              const on = isCurrent(item.to, pathname);
-              return (
-                <li key={item.to}>
-                  {item.to === '/services' ? (
-                    <ServicesMenu active={on} />
-                  ) : (
-                    <TLink to={item.to} label={item.label} aria-current={on ? 'page' : undefined} className={cn(pillItem, on ? pillOn : pillIdle)}>
-                      {item.label}
-                    </TLink>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <PillNav pathname={pathname} />
         </nav>
 
         <div className="flex items-center gap-2.5">
           <div data-head-item="" className="hidden sm:block">
+            {/* The red dot behind the arrow floods the pill on hover */}
             <TLink
               to="/contact"
               label="Contact"
               aria-current={pathname === '/contact' ? 'page' : undefined}
-              className="glass-pill group inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-5 text-[13px] font-medium"
+              className="glass-pill group relative isolate inline-flex h-10 items-center gap-2.5 overflow-hidden rounded-full pr-1.5 pl-5 text-[13px] font-medium"
             >
-              Contact us
-              <span className="flex size-5 items-center justify-center rounded-full bg-red text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight className="size-3" />
+              <span
+                className="absolute top-1/2 right-1.5 -z-10 size-7 -translate-y-1/2 rounded-full bg-red transition-transform duration-600 ease-[var(--ease-cut)] group-hover:scale-[9.5] group-focus-visible:scale-[9.5] motion-reduce:transition-none"
+                aria-hidden
+              />
+              <span className="transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
+                <RollText>Contact us</RollText>
+              </span>
+              <span className="flex size-7 items-center justify-center text-white">
+                <ArrowRight className="size-3 transition-transform duration-500 ease-[var(--ease-cut)] group-hover:-rotate-45" />
               </span>
             </TLink>
           </div>
@@ -246,10 +225,21 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="glass-pill relative flex size-11 items-center justify-center rounded-full"
+              className="glass-pill group relative flex size-11 items-center justify-center rounded-full"
             >
-              <span className={cn('absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-500 ease-[var(--ease-cut)]', menuOpen ? 'rotate-45' : '-translate-y-[3.5px]')} />
-              <span className={cn('absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-500 ease-[var(--ease-cut)]', menuOpen ? '-rotate-45' : 'translate-y-[3.5px]')} />
+              {/* Closed: two strokes of unequal length. Open: they cross at the logo's 45° and 59°. */}
+              <span
+                className={cn(
+                  'absolute h-[1.5px] rounded-full bg-current transition-[transform,width] duration-500 ease-[var(--ease-cut)]',
+                  menuOpen ? 'w-[18px] rotate-45' : 'w-[18px] -translate-y-[3.5px]',
+                )}
+              />
+              <span
+                className={cn(
+                  'absolute h-[1.5px] rounded-full bg-current transition-[transform,width] duration-500 ease-[var(--ease-cut)]',
+                  menuOpen ? 'w-[18px] -rotate-[59deg]' : 'w-2.5 translate-x-[4px] translate-y-[3.5px] group-hover:w-[18px] group-hover:translate-x-0',
+                )}
+              />
             </button>
           </div>
         </div>
