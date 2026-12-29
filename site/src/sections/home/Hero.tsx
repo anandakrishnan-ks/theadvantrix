@@ -10,6 +10,7 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowRight, PlayIcon } from '@/components/ui/Arrow';
 import { TickGlyph } from '@/components/brand/Logo';
+import { asset } from '@/lib/base';
 import { HeroField } from './HeroField';
 
 type Pt = [number, number];
@@ -164,7 +165,7 @@ export function Hero() {
           <div data-window-media="" className="absolute inset-0 will-change-transform">
             <video
               className="size-full object-cover brightness-[1.35] contrast-[1.05]"
-              src="/video/hero-loop.mp4"
+              src={asset('video/hero-loop.mp4')}
               poster={mediaUrl('site/hero-loop', 1600)}
               autoPlay
               muted

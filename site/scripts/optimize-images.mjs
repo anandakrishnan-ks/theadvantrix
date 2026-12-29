@@ -1,7 +1,7 @@
 /**
  * Image pipeline.
- * Reads the original photos from ../website/assets/images and the generated
- * atmosphere renders in ./media-src, then writes responsive AVIF + WebP variants
+ * Reads the original photos and the generated atmosphere renders from
+ * ./media-src, then writes responsive AVIF + WebP variants
  * to ./public/media and a typed manifest to ./src/data/media.generated.ts.
  *
  *   npm run images
@@ -15,10 +15,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(root, 'public', 'media');
 const MANIFEST = join(root, 'src', 'data', 'media.generated.ts');
 
-const SOURCES = [
-  { dir: join(root, '..', 'website', 'assets', 'images'), prefix: '' },
-  { dir: join(root, 'media-src'), prefix: '' },
-];
+const SOURCES = [{ dir: join(root, 'media-src'), prefix: '' }];
 const WIDTHS = [480, 800, 1200, 1600, 2000];
 const SKIP = /apple-touch-icon|brand-mark/;
 

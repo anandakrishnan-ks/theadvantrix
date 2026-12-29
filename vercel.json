@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/website/pages/:page(services|work|production|about|contact).html",
+      "destination": "/website/:page",
+      "permanent": false
+    },
+    {
+      "source": "/website/pages/projects/:slug(starglass|exotica|creatov|fair|seaways).html",
+      "destination": "/website/work/:slug",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/website/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

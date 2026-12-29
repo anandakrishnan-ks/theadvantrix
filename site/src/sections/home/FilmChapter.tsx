@@ -10,6 +10,7 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowUpRight, PlayIcon } from '@/components/ui/Arrow';
 import { TickGlyph } from '@/components/brand/Logo';
+import { asset } from '@/lib/base';
 
 const FORMATS = ['Ad films', 'Brand films', 'Reels', 'Product films', 'Corporate films', 'Cinematic campaigns', 'Social content'];
 
@@ -66,7 +67,7 @@ export function FilmChapter() {
           <div data-film-media="" className="absolute inset-0">
             <video
               className="size-full object-cover"
-              src="/video/film.mp4"
+              src={asset('video/film.mp4')}
               poster={mediaUrl('production/sm-production', 1600)}
               muted
               loop

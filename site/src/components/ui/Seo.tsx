@@ -1,4 +1,5 @@
 import { site } from '@/data/site';
+import { BASENAME } from '@/lib/base';
 
 interface SeoProps {
   title: string;
@@ -10,7 +11,7 @@ interface SeoProps {
 /** React 19 hoists <title>, <meta> and <link> into <head>; the prerender step does the same for static HTML. */
 export function Seo({ title, description = site.description, path, jsonLd }: SeoProps) {
   const full = title === site.name ? `${site.name} — Digital Marketing Agency in Thiruvananthapuram` : `${title} — ${site.name}`;
-  const url = `${site.url}${path === '/' ? '/' : path}`;
+  const url = `${site.url}${BASENAME}${path === '/' ? '/' : path}`;
   return (
     <>
       <title>{full}</title>

@@ -8,6 +8,7 @@ import { SplitReveal } from '@/components/motion/SplitReveal';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowRight } from '@/components/ui/Arrow';
 import { founders } from '@/data/site';
+import { asset } from '@/lib/base';
 
 function Pill({ src, video }: { src: MediaKey; video?: string }) {
   return (
@@ -78,7 +79,7 @@ export function Manifesto() {
             <W>We are four friends who started The Advantrix to give businesses </W>
             <span className="text-red">one partner</span>
             <W> for everything digital. Strategy, design, film </W>
-            <Pill src="production/sm-hero" video="/video/hero-loop.mp4" />
+            <Pill src="production/sm-hero" video={asset('video/hero-loop.mp4')} />
             <W> and code sit in the same room — so a logo becomes a website, </W>
             <Pill src="projects/starglass/sg-hero" />
             <W> a website becomes a campaign, and nothing gets lost </W>

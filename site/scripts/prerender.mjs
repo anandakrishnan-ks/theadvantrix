@@ -11,7 +11,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
-const { render, routes } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, routes, BASE, BASENAME } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const SITE = 'https://www.theadvantrix.com';
 
 // <title>, <meta> and <link rel="canonical"> are hoistable in React 19: move them to <head>.
@@ -42,9 +42,10 @@ const urls = routes.filter((r) => r !== '/404');
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 2 ? '0.6' : '0.8'}</priority></url>`)
+    .map((u) => `  <url><loc>${SITE}${BASENAME}${u === '/' ? '/' : u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 2 ? '0.6' : '0.8'}</priority></url>`)
     .join('\n')}\n</urlset>\n`,
 );
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// Crawlers only read robots.txt at the domain root, so write it only when the site lives there.
+if (BASE === '/') writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`  sitemap.xml + robots.txt written (${urls.length} urls)`);
+console.log(`  sitemap.xml${BASE === '/' ? ' + robots.txt' : ''} written (${urls.length} urls, base ${BASE})`);

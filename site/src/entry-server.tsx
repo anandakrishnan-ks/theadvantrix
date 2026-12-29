@@ -3,6 +3,9 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router';
 import App from './App';
 import { projects } from './data/projects';
+import { BASE, BASENAME } from './lib/base';
+
+export { BASE, BASENAME };
 
 export const routes = ['/', '/services', '/work', '/production', '/about', '/contact', '/404', ...projects.map((p) => `/work/${p.slug}`)];
 
@@ -10,7 +13,7 @@ export const routes = ['/', '/services', '/work', '/production', '/about', '/con
 export async function render(url: string): Promise<string> {
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter basename={BASENAME || '/'} location={BASENAME + url}>
         <App />
       </StaticRouter>
     </StrictMode>,

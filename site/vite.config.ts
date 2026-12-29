@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
+  // Served from /website/ while the domain root shows the Coming Soon page.
+  // Build with BASE_PATH=/ once the site moves to the root.
+  base: process.env.BASE_PATH ?? '/website/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

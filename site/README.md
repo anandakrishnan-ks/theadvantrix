@@ -18,16 +18,31 @@ panel. Colour tokens flip inside it, and the header switches to dark text while 
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # typecheck → client build → SSR build → static pre-render into dist/
-npm run preview    # serve dist/ on http://localhost:4173
-npm run images     # re-generate responsive AVIF/WebP + src/data/media.generated.ts
+npm run dev              # http://localhost:5173/website/
+npm run build            # typecheck → client build → SSR build → static pre-render into dist/
+npm run preview          # serve dist/ on http://localhost:4173/website/
+npm run images           # re-generate responsive AVIF/WebP + src/data/media.generated.ts
+npm run publish:website  # build, then copy dist/ into ../website (what Vercel serves)
 ```
 
 `dist/` is a fully static site. Every route is pre-rendered (`/route/index.html` and `/route.html`)
 with its own title, description, canonical, Open Graph tags and real content, then hydrated.
-Deploy it to any static host (Netlify, Vercel, Cloudflare Pages, S3, nginx). `public/_headers`
-sets long-lived caching on Netlify and Cloudflare.
+
+## Deploy
+
+The repository root is deployed by Vercel on every push to `main`. The domain root shows the
+Coming Soon page (`../index.html`), and this site is served from **`/website/`**:
+
+1. `npm run publish:website` — builds for `/website/` and replaces `../website/` with the result.
+2. Commit `site/` and `website/` together and push. Never edit `../website/` by hand.
+
+`../vercel.json` redirects the old static pages (`/website/pages/*.html`) to their new routes
+and caches the hashed files in `/website/assets/` for a year. `../.vercelignore` keeps this
+source folder off the live site.
+
+**Moving to the domain root at launch:** build with `BASE_PATH=/ npm run build` and serve
+`dist/` from the root instead of the Coming Soon page. Every URL (router, assets, media, canonicals,
+sitemap) follows the base, and `robots.txt` is written only for a root build.
 
 ## Before launch — replace the placeholders
 
@@ -43,7 +58,7 @@ Everything marked as a sample renders with a red **Sample** badge until you repl
 | Hide every Sample badge at once | `src/data/site.ts` → `SHOW_SAMPLE_BADGES = false` |
 
 Founder portraits: the About page uses monogram cards. To add photos, put them in
-`../website/assets/images/site/`, run `npm run images`, and swap the monogram for `<Img>` in `src/pages/About.tsx`.
+`media-src/site/`, run `npm run images`, and swap the monogram for `<Img>` in `src/pages/About.tsx`.
 
 ## Content model
 
@@ -53,7 +68,7 @@ Founder portraits: the About page uses monogram cards. To add photos, put them i
 - `src/data/production.ts`: SAN Media films and the film-making process
 - `src/data/proof.ts`: statistics and testimonials
 
-**Add a project:** drop its images in `../website/assets/images/projects/<slug>/`, run
+**Add a project:** drop its images in `media-src/projects/<slug>/`, run
 `npm run images`, then add an entry to `projects.ts`. The work index, gallery, footer,
 sitemap and pre-render all pick it up automatically.
 

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { appStore, useApp } from '@/lib/store';
 import { lockScroll, unlockScroll } from '@/lib/scroll';
 import { mediaUrl } from '@/lib/media';
+import { asset } from '@/lib/base';
 
 /** Brand film in a native modal <dialog> (focus handling + Esc for free). */
 export function FilmDialog() {
@@ -36,7 +37,7 @@ export function FilmDialog() {
       aria-label="The Advantrix brand film"
     >
       <div className="relative aspect-video w-full bg-coal">
-        <video ref={video} src="/video/film.mp4" poster={mediaUrl('production/film', 1600)} controls playsInline preload="none" className="size-full" />
+        <video ref={video} src={asset('video/film.mp4')} poster={mediaUrl('production/film', 1600)} controls playsInline preload="none" className="size-full" />
         <button
           type="button"
           onClick={() => appStore.set({ filmOpen: false })}
