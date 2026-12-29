@@ -2,7 +2,7 @@
    IDEA: a title card before the film starts — one screen, nothing else.
    PICTURE: the glossy 3D Advantrix mark turning on liquid red, full-bleed.
    COLOUR and TYPE: black, signal red #E0062A, white; Sora light + semibold, Inter.
-   LAYOUT: exactly one viewport at every size; logo, headline, countdown, sign-up. */
+   LAYOUT: exactly one viewport at every size; logo, headline, "Coming soon", sign-up. */
 :root{color-scheme:dark;--red:#e0062a;--red2:#ff3355;--mute:#a3a3ad;--disp:Sora,Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#050506}
@@ -19,11 +19,10 @@ body{color:#f4f4f5;font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothi
 h1{font:300 clamp(34px,min(7vw,9vh),96px)/1.04 var(--disp);letter-spacing:-.03em;margin:0;max-width:12ch;text-wrap:balance}
 h1 b{font-weight:600}
 .lead{margin:clamp(8px,2vh,20px) 0 0;font-size:clamp(15px,2.1vh,18px);color:#d6d6dc;max-width:46ch}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);max-width:620px;margin-top:clamp(14px,3.5vh,36px)}
-.cd div{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);padding:clamp(8px,1.8vh,20px) 6px;text-align:center}
-.cd b{display:block;font:300 clamp(28px,min(6vw,7.5vh),64px)/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.cd div:first-child b{color:var(--red2);font-weight:600}
-.cd span{display:block;margin-top:6px;font-size:clamp(11px,1.5vh,13px);color:var(--mute)}
+.cs{display:inline-flex;align-items:center;gap:.45em;margin:clamp(14px,3.5vh,36px) 0 0;padding:clamp(10px,2vh,20px) clamp(20px,2.6vw,32px);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);font:300 clamp(28px,min(5.5vw,7vh),60px)/1 var(--disp);letter-spacing:-.03em}
+.cs i{flex:none;width:.24em;height:.24em;border-radius:50%;background:var(--red2);animation:beat 2s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,51,85,.55)}70%,100%{box-shadow:0 0 0 .45em rgba(255,51,85,0)}}
+@media(prefers-reduced-motion:reduce){.cs i{animation:none}}
 form{display:flex;gap:8px;max-width:620px;margin-top:clamp(12px,3vh,28px)}
 input{flex:1;font:16px Inter,system-ui,sans-serif;color:#fff;min-height:50px;border-radius:999px;padding:0 20px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
 input:focus{outline:none;border-color:var(--red2)}
@@ -42,7 +41,7 @@ dialog button{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:
 @media(max-aspect-ratio:1/1){.bg{object-position:74% 30%}}
 @media(max-width:560px){form{flex-direction:column}.soon{justify-content:flex-end}.soon::before{background:linear-gradient(0deg,rgba(5,5,6,.94) 25%,rgba(5,5,6,.5) 70%,rgba(5,5,6,.35))}.brand{position:absolute;top:22px;left:20px;margin:0}}
 @media(max-width:560px) and (max-height:700px){.lead{display:none}h1{font-size:30px}}
-@media(max-height:620px){.lead{display:none}.cd div{border-radius:12px}input,.btn{min-height:42px}.brand{margin-bottom:12px}}
+@media(max-height:620px){.lead{display:none}.cs{border-radius:12px}input,.btn{min-height:42px}.brand{margin-bottom:12px}}
 @media(max-height:440px){form,.msg{display:none}}
 /* cursor */
 .has-cur,.has-cur *{cursor:none!important}

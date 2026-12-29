@@ -1,12 +1,5 @@
 {
 const $ = s => document.querySelector(s);
-/* countdown to a fixed launch time: 8 Dec 2026, 2:30 pm IST */
-const LAUNCH = new Date('2026-12-08T14:30:00+05:30').getTime();
-const p = n => String(n).padStart(2,'0');
-const tick = () => { let t = Math.max(0, LAUNCH - Date.now()); const D = Math.floor(t/864e5); t -= D*864e5; const H = Math.floor(t/36e5); t -= H*36e5; const M = Math.floor(t/6e4); t -= M*6e4;
-  $('#d').textContent = p(D); $('#h').textContent = p(H); $('#m').textContent = p(M); $('#s').textContent = p(Math.floor(t/1e3));
-  if (LAUNCH <= Date.now()) $('.tag').textContent = 'We are live'; };
-tick(); setInterval(tick, 1000);
 $('#f').addEventListener('submit', e => { e.preventDefault(); const v = $('#em').value.trim(), m = $('#msg');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { m.style.color = '#ffb3bf'; m.textContent = 'Please enter a valid email.'; return; }
   m.style.color = '#bff5d6'; m.textContent = "Thanks! We'll let you know when we launch."; $('#em').value = ''; });
