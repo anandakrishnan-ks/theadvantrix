@@ -9,13 +9,13 @@ import { ArrowUpRight } from '@/components/ui/Arrow';
 import { Marquee } from '@/components/ui/Marquee';
 import { SampleBadge } from '@/components/ui/SectionLabel';
 import { TLink } from './Transition';
-
-const WORD = 'Advantrix';
+import { FooterWordmark } from './FooterWordmark';
 
 /**
  * Footer: a running band of the eight services that leans with scroll speed,
  * a ruled grid of links over a slowly drifting 45° line field, and a wordmark
- * that rises letter by letter while a red rule draws beneath it.
+ * ("The Advantrix", full width) that rises letter by letter while a red rule
+ * draws beneath it, and answers the pointer with a wave.
  */
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
@@ -204,15 +204,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div data-word="" className="relative overflow-hidden px-page pt-[6vw] pb-[1.2vw]" aria-hidden>
-          <div className="flex font-display text-[clamp(3.5rem,11vw,11rem)] leading-[1] font-extralight tracking-[-0.06em]">
-            {WORD.split('').map((ch, i) => (
-              <span key={i} data-letter="" className="inline-block">
-                <span className="inline-block transition-[transform,color] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-[0.08em] hover:text-red">{ch}</span>
-              </span>
-            ))}
-          </div>
-          <span data-word-rule="" className="absolute right-[var(--spacing-page)] bottom-0 left-[var(--spacing-page)] h-px origin-left bg-red" />
+        {/* Top padding leaves room for the hover lift inside the clipping box */}
+        <div data-word="" className="overflow-hidden px-page pt-[6vw]">
+          <FooterWordmark />
         </div>
 
         <div className="flex flex-col gap-3 px-page py-6 text-ash md:flex-row md:items-center md:justify-between">

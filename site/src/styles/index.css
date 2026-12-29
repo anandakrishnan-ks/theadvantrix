@@ -480,3 +480,14 @@ footer:not([data-play]) .ft-anim {
 .js [data-faq-a]:not([data-open]) {
   height: 0;
 }
+
+/* Footer wordmark: --p (0–1) is the pointer's pull on a letter. Registered as a
+   number so GSAP can tween it; the colour mixes from the letter's base to red. */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.wordmark-glyph {
+  color: color-mix(in srgb, var(--color-red) calc(var(--p) * 100%), var(--base, var(--color-bone)));
+}
