@@ -85,10 +85,12 @@ export function ServicesMenu({ className }: { className: string }) {
       setOpen(false);
       wrap.current?.querySelector<HTMLElement>('[aria-controls="services-menu"]')?.focus();
     };
-    const scroll = () => setOpen(false);
+    // Close on a real scroll only; smooth scrolling can emit tiny settling events.
+    const startY = window.scrollY;
+    const scroll = () => Math.abs(window.scrollY - startY) > 48 && setOpen(false);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', key);
-    window.addEventListener('scroll', scroll, { passive: true, once: true });
+    window.addEventListener('scroll', scroll, { passive: true });
     return () => {
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('keydown', key);
