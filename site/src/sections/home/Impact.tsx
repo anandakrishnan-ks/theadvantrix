@@ -44,17 +44,17 @@ function Label({ s, i }: { s: Stat; i: number }) {
 /** The lead figure: a black card with the discipline ring. */
 function LeadCard({ s, i }: { s: Stat; i: number }) {
   return (
-    <div data-stat={i} className="stat-card theme-dark group relative isolate flex min-h-[34rem] flex-col overflow-hidden rounded-media bg-ink p-6 md:col-span-2 md:p-10 lg:row-span-2">
+    <div data-stat={i} className="stat-card theme-dark group relative isolate flex min-h-[26rem] flex-col overflow-hidden rounded-media bg-ink p-5 md:col-span-2 md:p-8 lg:row-span-2">
       <span className="footer-lines pointer-events-none absolute inset-0 -z-10" aria-hidden />
       <span className="pointer-events-none absolute -right-[10%] top-1/2 -z-10 size-[70%] -translate-y-1/2 rounded-full bg-red/20 blur-[120px]" aria-hidden />
       <Label s={s} i={i} />
-      <dd className="mt-8 grid flex-1 items-center gap-x-6 gap-y-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <dd className="mt-4 grid flex-1 items-center gap-x-6 gap-y-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div>
-          <Figure s={s} className="text-[clamp(7.5rem,17vw,15rem)] leading-[0.82] tracking-[-0.05em]" />
-          <p className="mt-6 max-w-[22ch] text-lead text-ash">{s.note}</p>
-          <TLink to="/services" label="Services" className="group/link mt-8 inline-flex items-center gap-3 font-medium text-bone">
+          <Figure s={s} className="text-[clamp(5.5rem,11vw,10rem)] leading-[0.82] tracking-[-0.05em]" />
+          <p className="mt-4 max-w-[22ch] text-ash">{s.note}</p>
+          <TLink to="/services" label="Services" className="group/link mt-6 inline-flex items-center gap-3 font-medium text-bone">
             <span className="link-line">Explore the disciplines</span>
-            <span className="flex size-10 items-center justify-center rounded-full border border-line-strong transition-colors duration-500 group-hover/link:border-red group-hover/link:bg-red">
+            <span className="flex size-9 items-center justify-center rounded-full border border-line-strong transition-colors duration-500 group-hover/link:border-red group-hover/link:bg-red">
               <ArrowRight />
             </span>
           </TLink>
@@ -73,20 +73,20 @@ function StatCard({ s, i }: { s: Stat; i: number }) {
     <div
       data-stat={i}
       className={cn(
-        'stat-card group relative isolate flex min-h-[19rem] flex-col overflow-hidden rounded-media border border-line bg-white/60 p-6 md:p-8',
+        'stat-card group relative isolate flex min-h-[14rem] flex-col overflow-hidden rounded-media border border-line bg-white/60 p-5 md:p-6',
         'transition-[translate,box-shadow,border-color] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_28px_60px_-30px_rgb(0_0_0/0.28)]',
         wide && 'md:col-span-2 lg:col-span-1',
       )}
     >
       <Label s={s} i={i} />
       {/* The full-width card on tablets puts the graphic beside the figure */}
-      <dd className={cn('flex flex-1 flex-col', wide && 'md:max-lg:flex-row-reverse md:max-lg:items-end md:max-lg:gap-10')}>
-        <div className={cn('flex flex-1 items-center py-7', wide && 'md:max-lg:justify-end md:max-lg:py-0')} aria-hidden>
+      <dd className={cn('flex flex-1 flex-col', wide && 'md:max-lg:flex-row-reverse md:max-lg:items-end md:max-lg:gap-8')}>
+        <div className={cn('flex flex-1 items-center py-4', wide && 'md:max-lg:justify-end md:max-lg:py-0')} aria-hidden>
           <Glyph stat={s} />
         </div>
         <div className={cn(wide && 'md:max-lg:flex-1')}>
-          <Figure s={s} className="text-[clamp(3.5rem,5vw,5.25rem)] leading-[0.9] tracking-[-0.045em]" />
-          <p className="mt-3 max-w-[26ch] text-sm text-ash">{s.note}</p>
+          <Figure s={s} className="text-[clamp(2.75rem,3.6vw,3.75rem)] leading-[0.9] tracking-[-0.045em]" />
+          <p className="mt-2 max-w-[26ch] text-sm text-ash">{s.note}</p>
         </div>
       </dd>
       <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-red transition-[width] duration-700 ease-[var(--ease-out-expo)] group-hover:w-full" aria-hidden />
@@ -165,7 +165,7 @@ export function Impact({ index = '07' }: { index?: string }) {
 
   return (
     <section ref={root} id="impact" data-section="07" data-label="Impact" className="relative px-page py-section" aria-labelledby="impact-title">
-      <div className="grid-page mb-14 gap-y-8 md:mb-20">
+      <div className="grid-page mb-10 gap-y-6 md:mb-14">
         <div className="col-span-12 md:col-span-8">
           <SectionLabel index={index} className="mb-8">
             Impact

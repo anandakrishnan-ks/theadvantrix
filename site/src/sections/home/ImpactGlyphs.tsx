@@ -27,7 +27,7 @@ function Ring() {
   const names = services.map((s) => s.short.toUpperCase());
   const step = 360 / names.length;
   return (
-    <svg viewBox="0 0 440 340" className="h-auto w-full max-w-[34rem]" style={MONO}>
+    <svg viewBox="0 0 440 340" className="h-auto w-full max-w-[24rem]" style={MONO}>
       <circle cx={RING.cx} cy={RING.cy} r={84} fill="none" stroke="var(--color-line-strong)" strokeDasharray="1 7" />
       {[45, 135, 225, 315].map((a) => {
         const [x1, y1] = polar(a, 90);
@@ -80,7 +80,7 @@ function Slabs({ count }: { count: number }) {
   const lastTop = x(last) + hs[last] / TAN_LEG;
   const width = Math.ceil(x(last) + SLAB.w + SLAB.max / TAN_LEG + 10);
   return (
-    <svg viewBox={`0 0 ${width} 98`} className="h-auto w-full max-w-[17rem]">
+    <svg viewBox={`0 0 ${width} 98`} className="h-auto w-full max-w-[12rem]">
       <defs>
         <clipPath id={`slab-${id}`}>
           <rect width={width} height={SLAB.base} />
@@ -115,7 +115,7 @@ const MEET = { x: 132, y: 50 };
 function Converge({ count }: { count: number }) {
   const ys = Array.from({ length: count }, (_, i) => f(14 + (72 * i) / Math.max(1, count - 1)));
   return (
-    <svg viewBox="0 0 240 100" className="h-auto w-full max-w-[17rem]">
+    <svg viewBox="0 0 240 100" className="h-auto w-full max-w-[12rem]">
       {ys.map((y) => (
         <g key={y}>
           <circle cx={5} cy={y} r={3} fill="var(--color-bone)" />
@@ -135,7 +135,7 @@ const TRACK = { x0: 10, x1: 230, y: 26 };
 function Reply() {
   const hours = 10; // 09:00 to 18:00
   return (
-    <svg viewBox="0 0 240 64" className="h-auto w-full max-w-[17rem]" style={MONO}>
+    <svg viewBox="0 0 240 64" className="h-auto w-full max-w-[12rem]" style={MONO}>
       <line x1={TRACK.x0} x2={TRACK.x1} y1={TRACK.y} y2={TRACK.y} stroke="var(--color-line-strong)" strokeWidth={1.5} />
       {Array.from({ length: hours }, (_, i) => {
         const x = f(TRACK.x0 + ((TRACK.x1 - TRACK.x0) * i) / (hours - 1));
@@ -160,7 +160,7 @@ const GRID = { cols: 20, rows: 6, pitch: 9, cell: 6 };
 function Cells() {
   const n = GRID.cols * GRID.rows;
   return (
-    <svg viewBox={`0 0 ${GRID.cols * GRID.pitch - (GRID.pitch - GRID.cell)} ${GRID.rows * GRID.pitch - (GRID.pitch - GRID.cell)}`} className="h-auto w-full max-w-[17rem]">
+    <svg viewBox={`0 0 ${GRID.cols * GRID.pitch - (GRID.pitch - GRID.cell)} ${GRID.rows * GRID.pitch - (GRID.pitch - GRID.cell)}`} className="h-auto w-full max-w-[12rem]">
       {Array.from({ length: n }, (_, i) => (
         <rect
           key={i}
@@ -190,7 +190,7 @@ function Chart() {
   const area = `${line} L${CHART.x1} ${CHART.floor} L${CHART.x0} ${CHART.floor} Z`;
   const [ex, ey] = pts[pts.length - 1];
   return (
-    <svg viewBox="0 0 240 96" className="h-auto w-full max-w-[17rem]" style={MONO}>
+    <svg viewBox="0 0 240 96" className="h-auto w-full max-w-[12rem]" style={MONO}>
       <defs>
         <linearGradient id={`area-${id}`} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="var(--color-red)" stopOpacity={0.22} />
