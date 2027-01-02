@@ -13,6 +13,7 @@
       "permanent": true
     },
     { "source": "/website", "destination": "/", "permanent": true },
+    { "source": "/website/", "destination": "/", "permanent": true },
     { "source": "/website/:path*", "destination": "/:path*", "permanent": true }
   ],
   "headers": [
