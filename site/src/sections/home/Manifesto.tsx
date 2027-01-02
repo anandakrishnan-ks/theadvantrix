@@ -7,7 +7,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowRight } from '@/components/ui/Arrow';
-import { founders } from '@/data/site';
+import { site } from '@/data/site';
 import { asset } from '@/lib/base';
 
 function Pill({ src, video }: { src: MediaKey; video?: string }) {
@@ -63,15 +63,11 @@ export function Manifesto() {
               About The Advantrix
             </h2>
           </div>
-          <div className="hidden space-y-5 lg:block">
-            <p className="label text-smoke">Founded by</p>
-            <ul className="space-y-1 text-sm text-ash">
-              {founders.map((f) => (
-                <li key={f.name}>
-                  <span className="text-bone">{f.name}</span> — {f.role}
-                </li>
-              ))}
-            </ul>
+          <div className="hidden space-y-3 lg:block">
+            <p className="label text-smoke">Studio</p>
+            <p className="text-sm text-ash">
+              <span className="text-bone">{site.location.city}</span>, {site.location.region}
+            </p>
           </div>
         </div>
         <div className="col-span-12 lg:col-span-9">

@@ -80,7 +80,7 @@ src/
     brand/      Logo.tsx: exact official mark, lockup, tick glyph
     layout/     Preloader, Header (gliding pill nav), ServicesMenu (preview panel), MobileMenu, Footer, Cursor, SmoothScroll,
                 Transition (logo-angle page wipe + TLink), FilmDialog
-    motion/     SplitReveal, CutReveal, Parallax, Magnetic, Odometer (reusable, self-cleaning)
+    motion/     SplitReveal, CutReveal, Parallax, Magnetic (reusable, self-cleaning)
     sections/   PageHero
     ui/         Img (AVIF/WebP picture), SectionLabel, SampleBadge, Marquee, Seo, Hud, icons
   sections/home Hero (full-bleed video), Faq (+ FAQPage JSON-LD from src/data/faq.ts), Manifesto, ServicesList, WorkGallery, FilmChapter,

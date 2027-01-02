@@ -123,7 +123,7 @@ Revised after review: **simple and minimal — light weights, normal width, sent
    light up in sequence.
 8. **Why ADVANTRIX** — "four agencies vs one team": grey lines scatter, one red line
    stays true; three principles in kinetic type.
-9. **Impact** — rolling odometer numbers (real facts plus marked samples).
+9. **Impact** — a bento of figures that count up, each with a small graphic drawn in step with its count (a discipline ring, rising 59° slabs, four lines meeting the red line, an enquiry-to-reply track, a cell grid, a rising chart). Real facts plus marked samples.
 10. **Client words** — quote carousel with masked line transitions, progress line,
     keyboard and drag support (marked samples).
 11. **Final CTA** — "Ready to take the advantage?" with converging red lines and a
