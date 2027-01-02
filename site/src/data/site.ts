@@ -37,7 +37,7 @@ export const site = {
 } as const;
 
 export const founders = [
-  { name: 'Abishek', role: 'Founder & CEO', initials: 'AB' },
+  { name: 'Abishek', role: 'Co-Founder & CEO', initials: 'AB' },
   { name: 'Anandakrishnan', role: 'Co-Founder & Operations Manager', initials: 'AK' },
   { name: 'Jino Joy', role: 'Co-Founder & Creative Head', initials: 'JJ' },
   { name: 'Sajini', role: 'Co-Founder & HR', initials: 'SJ' },

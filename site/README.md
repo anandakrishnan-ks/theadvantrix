@@ -18,11 +18,12 @@ panel. Colour tokens flip inside it, and the header switches to dark text while 
 
 ```bash
 npm install
-npm run dev              # http://localhost:5173/website/
+npm run dev              # http://localhost:5173
 npm run build            # typecheck → client build → SSR build → static pre-render into dist/
-npm run preview          # serve dist/ on http://localhost:4173/website/
+npm run preview          # serve dist/ on http://localhost:4173
 npm run images           # re-generate responsive AVIF/WebP + src/data/media.generated.ts
 npm run publish:website  # build, then copy dist/ into ../website (what Vercel serves)
+node scripts/icons-alpha.mjs  # 3D icon renders (media-raw/icons) → transparent PNGs in media-src/icons
 ```
 
 `dist/` is a fully static site. Every route is pre-rendered (`/route/index.html` and `/route.html`)
@@ -30,19 +31,17 @@ with its own title, description, canonical, Open Graph tags and real content, th
 
 ## Deploy
 
-The repository root is deployed by Vercel on every push to `main`. The domain root shows the
-Coming Soon page (`../index.html`), and this site is served from **`/website/`**:
+The repository root is deployed by Vercel on every push to `main`, serving `../website/` as the
+domain root (`../vercel.json` → `outputDirectory`; no build step runs on Vercel):
 
-1. `npm run publish:website` — builds for `/website/` and replaces `../website/` with the result.
+1. `npm run publish:website` — builds and replaces `../website/` with the result.
 2. Commit `site/` and `website/` together and push. Never edit `../website/` by hand.
 
-`../vercel.json` redirects the old static pages (`/website/pages/*.html`) to their new routes
-and caches the hashed files in `/website/assets/` for a year. `../.vercelignore` keeps this
-source folder off the live site.
-
-**Moving to the domain root at launch:** build with `BASE_PATH=/ npm run build` and serve
-`dist/` from the root instead of the Coming Soon page. Every URL (router, assets, media, canonicals,
-sitemap) follows the base, and `robots.txt` is written only for a root build.
+`../vercel.json` also permanently redirects the old `/website/...` addresses (from before launch)
+and the original static pages (`/website/pages/*.html`) to their current routes, and caches the
+hashed files in `/assets/` for a year. `../.vercelignore` keeps this source folder out of uploads.
+`BASE_PATH=/sub/ npm run build` builds for a sub-folder instead (router, assets, media,
+canonicals and sitemap all follow it; `robots.txt` is written only for a root build).
 
 ## Before launch — replace the placeholders
 

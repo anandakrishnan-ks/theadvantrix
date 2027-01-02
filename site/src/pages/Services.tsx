@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { services } from '@/data/services';
-import { cn, prefersReducedMotion } from '@/lib/utils';
+import { cn, midSentence, prefersReducedMotion } from '@/lib/utils';
 import { Seo } from '@/components/ui/Seo';
 import { Img } from '@/components/ui/Img';
 import { PageHero } from '@/components/sections/PageHero';
@@ -10,7 +10,6 @@ import { SplitReveal } from '@/components/motion/SplitReveal';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowRight } from '@/components/ui/Arrow';
 import { TickGlyph } from '@/components/brand/Logo';
-import { scrollToTarget } from '@/lib/scroll';
 import { Process } from '@/sections/home/Process';
 import { FinalCta } from '@/sections/home/FinalCta';
 
@@ -60,17 +59,10 @@ export default function Services() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <a
-                    href={`#${s.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTarget(`#${s.slug}`, -40);
-                    }}
-                    className="group flex items-center gap-3 text-sm text-soft hover:text-bone"
-                  >
+                  <TLink to={`/services/${s.slug}`} label={s.title} className="group flex items-center gap-3 text-sm text-soft hover:text-bone">
                     <span className="label text-red-hot">{s.code.slice(-2)}</span>
                     <span className="link-line">{s.title}</span>
-                  </a>
+                  </TLink>
                 </li>
               ))}
             </ul>
@@ -104,7 +96,9 @@ export default function Services() {
                   {s.code} — {s.short}
                 </p>
                 <SplitReveal as="h2" id={`${s.slug}-title`} className="display relative text-[clamp(1.75rem,3vw,3rem)] leading-[1.02]">
-                  {s.title}
+                  <TLink to={`/services/${s.slug}`} label={s.title} className="transition-colors duration-300 hover:text-red">
+                    {s.title}
+                  </TLink>
                 </SplitReveal>
                 <p data-ch-item="" className="mt-8 text-lead text-bone">
                   {s.summary}
@@ -123,7 +117,14 @@ export default function Services() {
                     ))}
                   </ul>
                 </div>
-                <div data-ch-item="" className="mt-10">
+                <div data-ch-item="" className="mt-10 flex flex-wrap items-center gap-3">
+                  <TLink
+                    to={`/services/${s.slug}`}
+                    label={s.title}
+                    className="group inline-flex h-12 items-center gap-3 rounded-full bg-bone px-6 font-medium text-ink transition-colors duration-500 hover:bg-red hover:text-white"
+                  >
+                    Explore {midSentence(s.short)} <ArrowRight className="transition-transform duration-500 group-hover:translate-x-1" />
+                  </TLink>
                   <TLink
                     to={`/contact?service=${s.slug}`}
                     label="Contact"

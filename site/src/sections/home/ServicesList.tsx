@@ -1,18 +1,20 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { services } from '@/data/services';
-import { cn, clamp, isTouchDevice, prefersReducedMotion } from '@/lib/utils';
+import { cn, clamp, isTouchDevice, midSentence, prefersReducedMotion } from '@/lib/utils';
 import { Img } from '@/components/ui/Img';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import { TLink } from '@/components/layout/Transition';
 import { ArrowRight, ArrowUpRight } from '@/components/ui/Arrow';
 import { TickGlyph } from '@/components/brand/Logo';
+import { iconFor } from '@/data/serviceDetails';
 
 /**
  * Services as full-width rows. Hover: a red parallelogram sweeps in at the
- * logo's leg angle, the title widens (variable width axis) and a preview
- * follows the cursor. Click: the row opens as an accordion.
+ * logo's leg angle, the title shifts and a small 3D icon of the service
+ * trails the cursor (up and to the right, so it never covers the title).
+ * Click: the row opens as an accordion.
  */
 export function ServicesList() {
   const root = useRef<HTMLElement>(null);
@@ -37,7 +39,7 @@ export function ServicesList() {
       const pv = preview.current;
       if (!pv || isTouchDevice() || prefersReducedMotion() || !contextSafe) return;
       const list = q('[data-list]')[0] as HTMLElement;
-      gsap.set(pv, { xPercent: -50, yPercent: -50, scale: 0, autoAlpha: 0 });
+      gsap.set(pv, { xPercent: 30, yPercent: -95, scale: 0, autoAlpha: 0 });
       const xTo = gsap.quickTo(pv, 'x', { duration: 0.7, ease: 'power3' });
       const yTo = gsap.quickTo(pv, 'y', { duration: 0.7, ease: 'power3' });
       const rTo = gsap.quickTo(pv, 'rotate', { duration: 0.9, ease: 'power3' });
@@ -152,8 +154,8 @@ export function ServicesList() {
                     <div data-panel-item="" className="col-span-12 md:col-span-5 md:col-start-2 lg:col-start-2">
                       <p className="text-lead text-bone">{s.summary}</p>
                       <p className="mt-5 text-ash">{s.description}</p>
-                      <TLink to={`/services#${s.slug}`} label="Services" className="group mt-8 inline-flex items-center gap-3 font-medium text-bone">
-                        <span className="link-line">More on {s.short}</span>
+                      <TLink to={`/services/${s.slug}`} label={s.title} className="group mt-8 inline-flex items-center gap-3 font-medium text-bone">
+                        <span className="link-line">Explore {midSentence(s.title)}</span>
                         <ArrowUpRight className="transition-transform duration-500 group-hover:rotate-45" />
                       </TLink>
                     </div>
@@ -165,8 +167,8 @@ export function ServicesList() {
                         </li>
                       ))}
                     </ul>
-                    <div data-panel-item="" className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-media md:col-span-2 md:col-start-11 lg:hidden">
-                      <Img src={s.media} alt="" fill sizes="(min-width: 768px) 20vw, 90vw" />
+                    <div data-panel-item="" className="relative col-span-12 size-24 opacity-70 md:col-span-2 md:col-start-11 lg:hidden">
+                      <Img src={iconFor(s.slug)} alt="" fill sizes="96px" />
                     </div>
                   </div>
                 </div>
@@ -177,13 +179,15 @@ export function ServicesList() {
         <span className="block h-px bg-line-strong" aria-hidden />
 
         {/* Cursor preview */}
-        <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[4/3] w-[min(22vw,300px)] overflow-hidden rounded-media lg:block" aria-hidden>
-          {services.map((s, i) => (
-            <div key={s.slug} className={cn('absolute inset-0 transition-[opacity,transform] duration-500', i === hover ? 'scale-100 opacity-100' : 'scale-110 opacity-0')}>
-              <Img src={s.media} alt="" fill sizes="360px" />
-            </div>
-          ))}
-          <span className="label absolute bottom-3 left-3 bg-ink/70 px-2 py-1 text-bone backdrop-blur">{services[hover].code}</span>
+        <div ref={preview} className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-square w-[min(8.5vw,124px)] lg:block" aria-hidden>
+          {/* Lowered opacity lives on this inner layer; the outer one fades in and out with GSAP. */}
+          <div className="absolute inset-0 opacity-[0.55]">
+            {services.map((s, i) => (
+              <div key={s.slug} className={cn('absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]', i === hover ? 'scale-100 opacity-100' : 'scale-75 opacity-0')}>
+                <Img src={iconFor(s.slug)} alt="" fill sizes="124px" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

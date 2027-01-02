@@ -7,6 +7,9 @@ export const mapRange = (v: number, inMin: number, inMax: number, outMin: number
 
 export const pad = (n: number, size = 2) => String(n).padStart(size, '0');
 
+/** First letter lower-cased for use mid-sentence; acronyms (SEO, AI) are left alone. */
+export const midSentence = (s: string) => (/^[A-Z]{2,}\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
 export const isBrowser = typeof window !== 'undefined';
 
 export const prefersReducedMotion = () =>

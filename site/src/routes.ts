@@ -7,6 +7,7 @@ import { lazy, type ComponentType } from 'react';
  */
 const loaders = {
   services: () => import('@/pages/Services'),
+  service: () => import('@/pages/ServicePage'),
   work: () => import('@/pages/Work'),
   project: () => import('@/pages/Project'),
   production: () => import('@/pages/Production'),
@@ -17,6 +18,7 @@ const loaders = {
 
 export const Pages = {
   Services: lazy(loaders.services),
+  ServicePage: lazy(loaders.service),
   Work: lazy(loaders.work),
   Project: lazy(loaders.project),
   Production: lazy(loaders.production),
@@ -29,6 +31,7 @@ const loaderFor = (path: string) => {
   const p = path.split(/[?#]/)[0];
   if (p === '/' || p === '') return null;
   if (p === '/services') return loaders.services;
+  if (p.startsWith('/services/')) return loaders.service;
   if (p === '/work') return loaders.work;
   if (p.startsWith('/work/')) return loaders.project;
   if (p === '/production') return loaders.production;

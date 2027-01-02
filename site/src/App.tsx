@@ -6,7 +6,12 @@ import { Layout } from '@/components/layout/Layout';
 import Home from '@/pages/Home';
 import { Pages } from '@/routes';
 
-const { Services, Work, Project, Production, About, Contact, NotFound } = Pages;
+const { Services, ServicePage, Work, Project, Production, About, Contact, NotFound } = Pages;
+
+function ServiceRoute() {
+  const { slug = '' } = useParams();
+  return <ServicePage key={slug} slug={slug} />;
+}
 
 function ProjectRoute() {
   const { slug = '' } = useParams();
@@ -22,6 +27,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceRoute />} />
             <Route path="/work" element={<Work />} />
             <Route path="/work/:slug" element={<ProjectRoute />} />
             <Route path="/production" element={<Production />} />

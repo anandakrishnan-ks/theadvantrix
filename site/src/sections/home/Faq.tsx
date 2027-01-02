@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { faq } from '@/data/faq';
 import { site } from '@/data/site';
@@ -14,7 +14,23 @@ import { ArrowRight } from '@/components/ui/Arrow';
  * only collapse once JavaScript runs. One open at a time; opening draws a red
  * line across the row and lifts the answer in.
  */
-export function Faq() {
+interface FaqProps {
+  items?: readonly { q: string; a: string }[];
+  index?: string;
+  title?: ReactNode;
+  intro?: ReactNode;
+}
+
+export function Faq({
+  items = faq,
+  index = '09',
+  title = (
+    <>
+      Questions, <span className="text-red">answered.</span>
+    </>
+  ),
+  intro = <>What businesses ask before they hire a digital marketing agency in {site.location.city}. Something else on your mind?</>,
+}: FaqProps) {
   const root = useRef<HTMLElement>(null);
   const answers = useRef<(HTMLDivElement | null)[]>([]);
   const [open, setOpen] = useState(0);
@@ -52,16 +68,14 @@ export function Faq() {
   };
 
   return (
-    <section ref={root} id="faq" data-section="09" data-label="FAQ" className="relative px-page py-section" aria-labelledby="faq-title">
+    <section ref={root} id="faq" data-section={index} data-label="FAQ" className="relative px-page py-section" aria-labelledby="faq-title">
       <div className="grid-page gap-y-12">
         <div className="col-span-12 md:sticky md:top-28 md:col-span-5 md:self-start">
-          <SectionLabel index="09">FAQ</SectionLabel>
+          <SectionLabel index={index}>FAQ</SectionLabel>
           <SplitReveal as="h2" id="faq-title" type="lines" className="display mt-8 text-h2">
-            Questions, <span className="text-red">answered.</span>
+            {title}
           </SplitReveal>
-          <p className="mt-6 max-w-sm text-ash">
-            What businesses ask before they hire a digital marketing agency in {site.location.city}. Something else on your mind?
-          </p>
+          <p className="mt-6 max-w-sm text-ash">{intro}</p>
           <TLink to="/contact" label="Contact" className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-bone">
             <span className="link-line">Ask us anything</span>
             <ArrowRight className="size-3.5 text-red transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -69,7 +83,7 @@ export function Faq() {
         </div>
 
         <ul data-faq-list="" className="col-span-12 md:col-span-7">
-          {faq.map((item, i) => {
+          {items.map((item, i) => {
             const on = open === i;
             const id = `faq-${i}`;
             return (

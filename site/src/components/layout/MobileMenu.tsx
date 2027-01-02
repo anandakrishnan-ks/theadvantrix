@@ -139,7 +139,7 @@ export function MobileMenu() {
                       </li>
                       {services.map((s) => (
                         <li key={s.slug}>
-                          <TLink to={`/services#${s.slug}`} label="Services" tabIndex={tab} className="flex min-h-10 items-center px-3 text-[14px] text-ash transition-colors duration-300 hover:text-bone">
+                          <TLink to={`/services/${s.slug}`} label="Services" tabIndex={tab} className="flex min-h-10 items-center px-3 text-[14px] text-ash transition-colors duration-300 hover:text-bone">
                             {s.title}
                           </TLink>
                         </li>

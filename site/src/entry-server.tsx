@@ -3,11 +3,12 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router';
 import App from './App';
 import { projects } from './data/projects';
+import { services } from './data/services';
 import { BASE, BASENAME } from './lib/base';
 
 export { BASE, BASENAME };
 
-export const routes = ['/', '/services', '/work', '/production', '/about', '/contact', '/404', ...projects.map((p) => `/work/${p.slug}`)];
+export const routes = ['/', '/services', '/work', '/production', '/about', '/contact', '/404', ...services.map((s) => `/services/${s.slug}`), ...projects.map((p) => `/work/${p.slug}`)];
 
 /** Fully resolves lazy routes (unlike renderToString) before emitting HTML. */
 export async function render(url: string): Promise<string> {

@@ -491,3 +491,21 @@ footer:not([data-play]) .ft-anim {
 .wordmark-glyph {
   color: color-mix(in srgb, var(--color-red) calc(var(--p) * 100%), var(--base, var(--color-bone)));
 }
+
+/* Service page icon: a slow float (transform only) */
+@keyframes svc-float {
+  from {
+    transform: translate3d(0, -2.5%, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(0, 2.5%, 0) rotate(1.5deg);
+  }
+}
+.svc-float {
+  animation: svc-float 5.5s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-float {
+    animation: none;
+  }
+}

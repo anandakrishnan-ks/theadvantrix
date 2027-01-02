@@ -73,6 +73,86 @@ export const media = {
     "color": "#080808",
     "alpha": false
   },
+  "icons/ai-integration": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/brand-identity": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/digital-marketing": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/performance-marketing": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/seo": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/social-media": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/video-production": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
+  "icons/web-development": {
+    "w": 640,
+    "h": 640,
+    "widths": [
+      480,
+      640
+    ],
+    "color": "#080808",
+    "alpha": true
+  },
   "production/film": {
     "w": 1920,
     "h": 1080,

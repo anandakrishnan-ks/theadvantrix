@@ -201,7 +201,7 @@ export function ServicesMenu({ className }: { className: string }) {
                 {services.map((item, i) => (
                   <li key={item.slug}>
                     <TLink
-                      to={`/services#${item.slug}`}
+                      to={`/services/${item.slug}`}
                       label="Services"
                       data-sp-row=""
                       onPointerEnter={() => select(i)}

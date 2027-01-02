@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { services } from '@/data/services';
-import { founders, site } from '@/data/site';
+import { site } from '@/data/site';
 import { useLocalTime } from '@/hooks/useLocalTime';
 import { cn, prefersReducedMotion } from '@/lib/utils';
 import { Seo } from '@/components/ui/Seo';
@@ -269,10 +269,6 @@ export default function Contact() {
                 <span className="tabular-nums">IST {time}</span>
                 <span>{site.location.coords}</span>
               </p>
-            </div>
-            <div className="rounded-media border border-line bg-coal p-6">
-              <p className="label mb-3 text-smoke">Founder & CEO</p>
-              <p className="text-bone">{founders[0].name}</p>
               <p className="label mt-4 flex items-center gap-2 text-ash">
                 <TickGlyph className="text-red" /> {site.replyPromise}
               </p>

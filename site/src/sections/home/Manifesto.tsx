@@ -68,7 +68,7 @@ export function Manifesto() {
             <ul className="space-y-1 text-sm text-ash">
               {founders.map((f) => (
                 <li key={f.name}>
-                  <span className="text-bone">{f.name}</span> — {f.role.replace('Co-Founder & ', '')}
+                  <span className="text-bone">{f.name}</span> — {f.role}
                 </li>
               ))}
             </ul>

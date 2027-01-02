@@ -145,7 +145,7 @@ export function Footer() {
             <ul className="space-y-1.5">
               {services.map((s, i) => (
                 <li key={s.slug}>
-                  <TLink to={`/services#${s.slug}`} label="Services" className="group flex items-baseline gap-3 text-bone/80 transition-colors hover:text-bone">
+                  <TLink to={`/services/${s.slug}`} label="Services" className="group flex items-baseline gap-3 text-bone/80 transition-colors hover:text-bone">
                     <span className="label w-5 shrink-0 text-smoke tabular-nums transition-colors group-hover:text-red-hot">{pad(i + 1)}</span>
                     <span className="link-line">{s.title}</span>
                   </TLink>
